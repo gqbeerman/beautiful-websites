@@ -1,0 +1,11 @@
+{
+  "name": "rubric-dashboard",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "screenshots": "node scripts/screenshot.js"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

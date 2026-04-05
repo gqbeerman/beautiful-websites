@@ -1,0 +1,32 @@
+[
+  {
+    "name": "RGB Nail Salon",
+    "email": "csg@rgbnailsalon.com",
+    "website": "https://rgbnailsalon.com/",
+    "phone": "925-513-3255",
+    "address": "3130 Balfour Rd B, Brentwood, CA 94513",
+    "rating": 4.1,
+    "reviewCount": 87,
+    "category": "Nail salon"
+  },
+  {
+    "name": "Brentwood nail & Spa",
+    "email": "hangnghiem2012@yahoo.com",
+    "website": "https://brentwoodnailandspa.com/",
+    "phone": "925-255-5024",
+    "address": "7856 Brentwood Blvd, Brentwood, CA 94513",
+    "rating": 4.7,
+    "reviewCount": 199,
+    "category": "Nail salon"
+  },
+  {
+    "name": "UMEE NAILS & SPA",
+    "email": "nailsbyumee@gmail.com",
+    "website": "https://umeenailsspa.com/",
+    "phone": null,
+    "address": "2430 Sand Creek Rd Suite D 5, Brentwood, CA 94513",
+    "rating": 4.9,
+    "reviewCount": 51,
+    "category": "Nail salon"
+  }
+]

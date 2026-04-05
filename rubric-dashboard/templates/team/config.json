@@ -1,0 +1,36 @@
+{
+  "brandName": "RUBRIC Team",
+  "mission": "Build Beautiful Websites and automate local business redesigns.",
+  "serverLabel": "rubric-dashboard",
+  "skillsRoot": "../",
+  "lead": {
+    "id": "antigravity",
+    "name": "Antigravity",
+    "badge": "Lead",
+    "role": "Lead Agent",
+    "description": "Your lead agent — coordinates, delegates, keeps everything on track.",
+    "skills": ["Coding", "Architecture", "Workflows", "Bash"],
+    "icon": "Crown",
+    "color": "#58abf5"
+  },
+  "agents": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "role": "Assistant",
+      "description": "General purpose coding assistant.",
+      "skills": ["Coding", "Review", "Analysis"],
+      "icon": "Spark",
+      "color": "#ff7e67"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "role": "Assistant",
+      "description": "Open source CLI agent.",
+      "skills": ["Terminal", "Filesystem", "API"],
+      "icon": "Apex",
+      "color": "#50e3c2"
+    }
+  ]
+}

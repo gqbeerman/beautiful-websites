@@ -1,0 +1,23 @@
+{
+  "brandName": "RUBRIC Console",
+  "agents": [
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "color": "#58abf5",
+      "icon": "Crown"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "color": "#ff7e67",
+      "icon": "Spark"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "color": "#50e3c2",
+      "icon": "Apex"
+    }
+  ]
+}

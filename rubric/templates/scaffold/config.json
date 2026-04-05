@@ -1,0 +1,12 @@
+{
+  "brandName": "Beautiful Websites Dashboard",
+  "skillsRoot": "../../../beautiful-websites-kit/",
+  "agents": [
+    {
+      "id": "beautiful-websites",
+      "name": "Beautiful Websites",
+      "color": "#58abf5",
+      "icon": "Spark"
+    }
+  ]
+}

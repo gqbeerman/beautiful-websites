@@ -1,0 +1,47 @@
+{
+  "name": "Tutoring Club",
+  "category": "Education / Tutoring Franchise",
+  "url": "https://tutoringclub.com/",
+  "logo_url": "https://tutoringclub.com/wp-content/uploads/2022/04/mobile-banner.jpg",
+  "tagline": "1-888-To-Tutor",
+  "colors": {
+    "primary": "#e88a3c",
+    "primary_name": "Warm Orange",
+    "accent": "#3a7bd5",
+    "accent_name": "Navy Blue",
+    "background": "#fffaf5",
+    "background_name": "Warm Cream",
+    "card": "#ffffff",
+    "text": "#1a1a1a",
+    "muted": "#777777"
+  },
+  "fonts": {
+    "heading": "Outfit",
+    "accent": "Playfair Display",
+    "body": "Outfit",
+    "mono": "JetBrains Mono"
+  },
+  "copy": {
+    "headline": "We Give Students THE TOOLS TO SUCCEED",
+    "subheadline": "Pre K–High School",
+    "tagline": "From early learning to college preparation, Tutoring Club provides the opportunity for every student to become a confident, self motivated learner for life."
+  },
+  "contact": {
+    "phone": "1-888-868-8867",
+    "email": "contactus@tutoringclub.com"
+  },
+  "services": [
+    "Phonics & Sight Words",
+    "Reading",
+    "Math",
+    "Writing",
+    "School Support",
+    "College Prep",
+    "SAT/ACT Prep",
+    "Study Skills"
+  ],
+  "grade_levels": ["Pre K – 1st Grade", "2nd – 5th Grade", "6th – 8th Grade", "High School"],
+  "franchise_locations": 80,
+  "theme": "Warm Light",
+  "modules": ["odometer", "sticky-stack", "text-scramble", "spotlight-border"]
+}

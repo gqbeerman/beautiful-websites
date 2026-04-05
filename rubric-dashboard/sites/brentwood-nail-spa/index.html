@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brentwood Nail &amp; Spa — Nail Care &amp; Beauty Services — Brentwood, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }:root {
+  --bg: #0C080E;
+  --card: #16111A;
+  --accent: #A8748E;
+  --text: #F0EBF0;
+  --muted: #8A7E8C;
+  --accent-glow: rgba(168,116,142,0.18);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Sora', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; }
+
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 0 40px; height: 64px; display: flex; align-items: center; justify-content: space-between; background: rgba(12,8,14,0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(168,116,142,0.1); transition: all 0.4s; }
+.navbar-logo { font-family: 'Instrument Serif', serif; font-size: 1.3rem; color: var(--accent); font-style: italic; }
+.navbar-links { display: flex; gap: 32px; list-style: none; }
+.navbar-links a { color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.3s; }
+.navbar-links a:hover { color: var(--accent); }
+.navbar-cta { padding: 10px 24px; background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 100px; font-family: 'Sora', sans-serif; font-size: 0.82rem; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.3s, color 0.3s; }
+.navbar-cta:hover { background: var(--accent); color: var(--bg); }
+
+.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 40px 80px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=1920&h=1080&fit=crop&q=80') center/cover no-repeat; }
+.hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg) 0%, rgba(12,8,14,0.4) 30%, rgba(12,8,14,0.4) 70%, var(--bg) 100%); }
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+.hero-label { display: inline-block; padding: 6px 16px; border: 1px solid var(--accent); border-radius: 100px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
+.hero h1 { font-family: 'Instrument Serif', serif; font-size: clamp(3rem, 7vw, 5.5rem); font-style: italic; font-weight: 400; line-height: 1.1; margin-bottom: 24px; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 40px; line-height: 1.7; }
+.hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-filled { padding: 14px 36px; background: var(--accent); color: var(--bg); border: none; border-radius: 100px; font-family: 'Sora', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: transform 0.3s, box-shadow 0.3s; }
+.btn-filled:hover { transform: scale(1.03) translateY(-1px); box-shadow: 0 8px 30px var(--accent-glow); }
+.btn-ghost { padding: 14px 36px; background: transparent; color: var(--text); border: 1px solid rgba(138,126,140,0.3); border-radius: 100px; font-family: 'Sora', sans-serif; font-size: 0.92rem; font-weight: 400; cursor: pointer; text-decoration: none; transition: border-color 0.3s; }
+.btn-ghost:hover { border-color: var(--accent); }
+
+.section { padding: 120px 40px; max-width: 1100px; margin: 0 auto; }
+.section-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; text-align: center; }
+.section-title { font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(2rem, 4vw, 3.2rem); text-align: center; margin-bottom: 20px; }
+.section-desc { font-size: 1rem; color: var(--muted); max-width: 540px; margin: 0 auto 60px; text-align: center; line-height: 1.7; }
+
+.zigzag { display: flex; flex-direction: column; gap: 80px; }
+.zigzag-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.zigzag-row:nth-child(even) { direction: rtl; }
+.zigzag-row:nth-child(even) > * { direction: ltr; }
+.zigzag-img { width: 100%; height: 360px; object-fit: cover; border-radius: 20px; }
+.zigzag-text { padding: 16px 0; }
+.zigzag-text h3 { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.6rem; margin-bottom: 12px; }
+.zigzag-text p { font-size: 0.92rem; color: var(--muted); line-height: 1.7; }
+
+.highlight-strip { background: var(--card); border-top: 1px solid rgba(168,116,142,0.08); border-bottom: 1px solid rgba(168,116,142,0.08); }
+.highlight-strip .section { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center; }
+.stat-num { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 2.8rem; color: var(--accent); }
+.stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.contact-info { display: flex; flex-direction: column; gap: 24px; }
+.contact-item { display: flex; gap: 16px; }
+.contact-icon { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(168,116,142,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.contact-icon i { width: 20px; height: 20px; color: var(--accent); }
+.contact-item h4 { font-size: 0.92rem; margin-bottom: 4px; font-weight: 500; }
+.contact-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.contact-item a { color: var(--accent); text-decoration: none; }
+.contact-item a:hover { text-decoration: underline; }
+.contact-booking { padding: 40px; background: var(--card); border: 1px solid rgba(168,116,142,0.1); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.contact-booking h3 { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.5rem; }
+.contact-booking p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+.footer { padding: 32px 40px; text-align: center; border-top: 1px solid rgba(138,126,140,0.12); }
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
+.footer-socials a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(138,126,140,0.15); display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; transition: border-color 0.3s, color 0.3s; }
+.footer-socials a:hover { border-color: var(--accent); color: var(--accent); }
+.footer-socials a i { width: 16px; height: 16px; }
+.footer p { font-size: 0.82rem; color: var(--muted); }
+
+@media (max-width: 768px) {
+  .navbar { padding: 0 20px; }
+  .navbar-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .section { padding: 80px 24px; }
+  .zigzag-row { grid-template-columns: 1fr; gap: 24px; }
+  .zigzag-row:nth-child(even) { direction: ltr; }
+  .zigzag-img { height: 260px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-logo">Brentwood Nail &amp; Spa</div>
+  <ul class="navbar-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:9252555024" class="navbar-cta">Call Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-label">Brentwood, California</span>
+    <h1>Love the <span>art of nails</span></h1>
+    <p>Your nails are a blank canvas waiting for creativity. Fall in love with the art of nails at Brentwood Nail &amp; Spa — where beauty services meet relaxation.</p>
+    <div class="hero-btns">
+      <a href="tel:9252555024" class="btn-filled">Book by Phone</a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <p class="section-label">What We Do</p>
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-desc">At our salon, you'll find everything you need with a variety of nail care &amp; beauty services — manicures, pedicures, nail enhancements, waxing, and more.</p>
+
+  <div class="zigzag">
+    <div class="zigzag-row">
+      <img class="zigzag-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&h=600&fit=crop&q=80" alt="Manicures" loading="lazy">
+      <div class="zigzag-text">
+        <h3>Manicures</h3>
+        <p>Classic and gel manicures crafted with precision. "Manicures may not be a necessity, but they are a service that truly transforms a client and gives them a feeling of beauty and happiness."</p>
+      </div>
+    </div>
+    <div class="zigzag-row">
+      <img class="zigzag-img" src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=800&h=600&fit=crop&q=80" alt="Pedicure" loading="lazy">
+      <div class="zigzag-text">
+        <h3>Pedicure</h3>
+        <p>From Basic ($40) to Gel ($50), our pedicures are designed to ease tired and aching feet with hot towels, sea salt scrubs, and a relaxing massage to finish.</p>
+      </div>
+    </div>
+    <div class="zigzag-row">
+      <img class="zigzag-img" src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=800&h=600&fit=crop&q=80" alt="Nail Enhancement" loading="lazy">
+      <div class="zigzag-text">
+        <h3>Nail Enhancement</h3>
+        <p>Full sets and fill-ins in regular acrylic, gel acrylic, French tips, and custom designs. Transform your nails into works of art.</p>
+      </div>
+    </div>
+    <div class="zigzag-row">
+      <div class="zigzag-text">
+        <h3>Waxing &amp; More</h3>
+        <p>Professional waxing services for smooth, lasting results. Plus additional services and custom nail designs to bring your vision to life.</p>
+      </div>
+      <div class="zigzag-img" style="background:var(--card);display:flex;align-items:center;justify-content:center;border-radius:20px;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.4rem;color:var(--accent);">
+        Full price list<br>call for details
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="highlight-strip">
+  <div class="section">
+    <div><div class="stat-num">7+</div><div class="stat-label">Years Serving Brentwood</div></div>
+    <div><div class="stat-num">6+</div><div class="stat-label">Service Categories</div></div>
+    <div><div class="stat-num">4.7</div><div class="stat-label">Google Rating</div></div>
+    <div><div class="stat-num">199</div><div class="stat-label">Happy Reviews</div></div>
+  </div>
+</div>
+
+<div class="philosophy" id="about" style="background:var(--card);border-top:1px solid rgba(168,116,142,0.08);">
+  <div class="section" style="max-width:700px;text-align:center;">
+    <p class="section-label">About Us</p>
+    <h2 class="section-title">An airy, clean space<br>for your <span style="color:var(--accent)">best look</span></h2>
+    <p class="section-desc" style="margin-bottom:0;">Located in a beautiful corner in Brentwood, CA 94513, Brentwood Nail &amp; Spa is the ideal destination for anyone who wants to get pampered. Our nail salon will bring you the most memorable and wonderful time at affordable prices.</p>
+  </div>
+</div>
+
+<section class="section" id="contact">
+  <p class="section-label">Book an Appointment</p>
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon"><i data-lucide="map-pin"></i></div>
+        <div><h4>Location</h4><p>Brentwood, CA 94513</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i data-lucide="phone"></i></div>
+        <div><h4>Phone</h4><p><a href="tel:9252555024">925-255-5024</a></p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i data-lucide="mail"></i></div>
+        <div><h4>Email</h4><p><a href="mailto:hangnghiem2012@yahoo.com">hangnghiem2012@yahoo.com</a></p></div>
+      </div>
+    </div>
+    <div class="contact-booking">
+      <h3>Ready to relax?</h3>
+      <p>Give us a call to book your next visit or get the full price list.</p>
+      <a href="tel:9252555024" class="btn-filled">Call 925-255-5024</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-socials">
+      <a href="https://www.facebook.com/BrentwoodNailSpa" target="_blank"><i data-lucide="facebook"></i></a>
+      <a href="https://www.yelp.com/biz/brentwood-nail-and-spa" target="_blank"><i data-lucide="star"></i></a>
+    </div>
+    <p>&copy; <span id="year"></span> Brentwood Nail &amp; Spa. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+try { lucide.createIcons(); } catch(e) {}
+document.getElementById('year').textContent = new Date().getFullYear();
+gsap.registerPlugin(ScrollTrigger);
+
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.style.background = window.scrollY > 50 ? 'rgba(12,8,14,0.95)' : 'rgba(12,8,14,0.8)';
+});
+
+gsap.fromTo('.hero-content > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power2.out' });
+
+gsap.utils.toArray('.zigzag-row').forEach((row, i) => {
+  gsap.fromTo(row, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', scrollTrigger: { trigger: row, start: 'top 85%' } });
+});
+
+gsap.utils.toArray('.hero h1, .section-title').forEach(el => {
+  gsap.fromTo(el, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, scrollTrigger: { trigger: el, start: 'top 85%' } });
+});
+
+gsap.utils.toArray('.contact-item').forEach((el, i) => {
+  gsap.fromTo(el, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, delay: i * 0.1, scrollTrigger: { trigger: el, start: 'top 85%' } });
+});
+
+document.querySelectorAll('.contact-booking .btn-filled, .btn-filled').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    btn.style.transform = `translate(${(e.clientX - r.left - r.width/2)*0.15}px, ${(e.clientY - r.top - r.height/2)*0.15}px)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+</script>
+</body>
+</html>

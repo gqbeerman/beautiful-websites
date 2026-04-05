@@ -1,0 +1,17 @@
+{
+  "brandName": "Beautiful Websites Team",
+  "mission": "Find local businesses with outdated websites, redesign them for free, deploy instantly, and generate outreach leads.",
+  "serverLabel": "beautiful-websites",
+  "agentWorkspace": "../../../beautiful-websites-kit/",
+  "lead": {
+    "id": "beautiful-websites",
+    "name": "Beautiful Websites",
+    "badge": "Lead",
+    "role": "Autonomous Website Redesign Agent",
+    "description": "Finds local businesses with outdated websites, redesigns them, deploys to Vercel, and returns live URLs for outreach.",
+    "skills": ["Web Scraping", "Design", "Deployment"],
+    "icon": "Spark",
+    "color": "#58abf5"
+  },
+  "agents": []
+}

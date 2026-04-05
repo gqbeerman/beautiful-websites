@@ -1,0 +1,125 @@
+[
+  {
+    "id": "market-research-brief",
+    "name": "Market Research Brief",
+    "description": "Research a niche, analyze competitors, and produce a comprehensive brief",
+    "agent": "researcher",
+    "icon": "<svg viewBox='0 0 22 22' width='22' height='22' fill='none' stroke='currentColor' stroke-width='1.5'><circle cx='11' cy='11' r='8'/><path d='M11 7v4l3 3'/></svg>",
+    "agentName": "Research Agent",
+    "agentDescription": "Autonomous research agent that gathers market intelligence, identifies competitors, and produces structured briefs.",
+    "agentPath": "workflows/market-research-brief/agent.md",
+    "workflowPath": "workflows/market-research-brief/workflow.md",
+    "skills": [
+      {
+        "id": "pick-niche",
+        "name": "Pick Niche",
+        "description": "Define the target market or niche to research based on user input",
+        "icon": "extract",
+        "skillPath": "workflows/market-research-brief/skills/pick-niche/SKILL.md"
+      },
+      {
+        "id": "find-competitors",
+        "name": "Find Competitors",
+        "description": "Search the web to identify key players and competitors in the niche",
+        "icon": "data",
+        "skillPath": "workflows/market-research-brief/skills/find-competitors/SKILL.md"
+      },
+      {
+        "id": "analyze-positioning",
+        "name": "Analyze Positioning",
+        "description": "Evaluate each competitor's positioning, pricing, and unique value props",
+        "icon": "visual",
+        "skillPath": "workflows/market-research-brief/skills/analyze-positioning/SKILL.md"
+      },
+      {
+        "id": "write-report",
+        "name": "Write Report",
+        "description": "Compile findings into a structured market research brief document",
+        "icon": "build",
+        "skillPath": "workflows/market-research-brief/skills/write-report/SKILL.md"
+      }
+    ]
+  },
+  {
+    "id": "cinematic-sites",
+    "name": "Cinematic Sites",
+    "description": "Transform any website into a cinematic experience with AI-generated 3D hero animations, scroll-driven effects, and premium design",
+    "agent": "cinematic-sites",
+    "icon": "<svg viewBox='0 0 22 22' width='22' height='22' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='16' height='12' rx='2'/><circle cx='11' cy='11' r='3'/><path d='M3 8l16 0'/></svg>",
+    "agentName": "Cinematic Sites Agent",
+    "agentDescription": "Autonomous agent that transforms any business website into a cinematic experience with AI-generated 3D hero animations, scroll-driven effects, premium design, and one-click deployment.",
+    "agentPath": "workflows/cinematic-sites/agent.md",
+    "workflowPath": "workflows/cinematic-sites/workflow.md",
+    "skills": [
+      {
+        "id": "brand-analysis",
+        "name": "Brand Analysis",
+        "description": "Scrape target website for colors, fonts, copy, and identity. Generate visual brand card for review.",
+        "icon": "extract",
+        "skillPath": "workflows/cinematic-sites/skills/brand-analysis/SKILL.md"
+      },
+      {
+        "id": "scene-generation",
+        "name": "Scene Generation",
+        "description": "Generate AI hero imagery and animate it into a scroll-ready video sequence",
+        "icon": "visual",
+        "skillPath": "workflows/cinematic-sites/skills/scene-generation/SKILL.md"
+      },
+      {
+        "id": "website-build",
+        "name": "Website Build",
+        "description": "Assemble a single-file HTML cinematic website using brand data and cinematic module library",
+        "icon": "build",
+        "skillPath": "workflows/cinematic-sites/skills/website-build/SKILL.md"
+      },
+      {
+        "id": "deploy",
+        "name": "Deploy",
+        "description": "Push the completed cinematic site to Vercel for free hosting with a live URL",
+        "icon": "data",
+        "skillPath": "workflows/cinematic-sites/skills/deploy/SKILL.md"
+      }
+    ]
+  },
+  {
+    "id": "beautiful-websites",
+    "name": "Beautiful Websites",
+    "description": "Find local businesses with outdated websites, redesign them for free, deploy instantly, and hand back live URLs ready for outreach",
+    "agent": "beautiful-websites",
+    "icon": "<svg viewBox='0 0 22 22' width='22' height='22' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M3 6l5-3 8 3-8 3z'/><path d='M3 10l5-3 8 3-8 3z'/><path d='M3 14l5-3 8 3-8 3z'/><path d='M16 5v12M20 7v10'/></svg>",
+    "agentName": "Beautiful Websites Agent",
+    "agentDescription": "Autonomous agent that scrapes Google Maps for leads, qualifies websites visually, generates premium single-file HTML redesigns, and deploys them to Vercel instantly.",
+    "agentPath": "workflows/beautiful-websites/agent.md",
+    "workflowPath": "workflows/beautiful-websites/workflow.md",
+    "skills": [
+      {
+        "id": "apify-scrape",
+        "name": "Apify Scrape",
+        "description": "Query Google Maps via Apify for businesses with both email and website, filtering out national chains",
+        "icon": "data",
+        "skillPath": "workflows/beautiful-websites/skills/apify-scrape/SKILL.md"
+      },
+      {
+        "id": "site-qualify",
+        "name": "Site Qualify",
+        "description": "Screenshot each website with Playwright and visually assess for YES/NO redesign qualification",
+        "icon": "visual",
+        "skillPath": "workflows/beautiful-websites/skills/site-qualify/SKILL.md"
+      },
+      {
+        "id": "site-redesign",
+        "name": "Site Redesign",
+        "description": "Generate premium single-file HTML sites with GSAP animations using unique design combos",
+        "icon": "build",
+        "skillPath": "workflows/beautiful-websites/skills/site-redesign/SKILL.md"
+      },
+      {
+        "id": "vercel-deploy",
+        "name": "Vercel Deploy",
+        "description": "Deploy all sites to Vercel for free hosting with live URLs ready for outreach",
+        "icon": "extract",
+        "skillPath": "workflows/beautiful-websites/skills/vercel-deploy/SKILL.md"
+      }
+    ]
+  }
+]

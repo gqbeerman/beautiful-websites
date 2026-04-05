@@ -1,0 +1,26 @@
+{
+  "brandName": "RUBRIC Agents",
+  "agents": [
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "role": "Lead Agent",
+      "color": "#58abf5",
+      "icon": "Crown"
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "role": "Assistant",
+      "color": "#ff7e67",
+      "icon": "Spark"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "role": "Assistant",
+      "color": "#50e3c2",
+      "icon": "Apex"
+    }
+  ]
+}

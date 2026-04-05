@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoring Club — Brand Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *:not(canvas) { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Outfit', sans-serif; background: #0e0e0e; color: #e8e4df; padding: 60px 20px; line-height: 1.6; }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; color: #777; margin-bottom: 40px; text-align: center; }
+  .card { background: #1a1a1a; border-radius: 16px; padding: 40px; margin-bottom: 32px; border: 1px solid #333; }
+  .card h2 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px; color: #999; margin-bottom: 20px; border-bottom: 1px solid #333; padding-bottom: 12px; }
+  .swatch-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .swatch { text-align: center; }
+  .swatch-color { width: 80px; height: 80px; border-radius: 12px; margin-bottom: 8px; border: 1px solid #444; }
+  .swatch-name { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .swatch-hex { font-family: monospace; font-size: 0.85rem; color: #ccc; margin-top: 2px; }
+  .font-sample { font-size: 2rem; margin-bottom: 4px; }
+  .font-meta { font-size: 0.85rem; color: #888; }
+  .copy-item { background: #222; padding: 16px 20px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #e88a3c; }
+  .copy-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: #666; margin-bottom: 4px; }
+  .copy-value { font-size: 1.1rem; }
+  .services { display: flex; gap: 12px; flex-wrap: wrap; }
+  .service-tag { background: #252525; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; color: #bbb; border: 1px solid #3a3a3a; }
+  .theme-recommend { background: #222; padding: 20px; border-radius: 12px; }
+  .theme-recommend strong { color: #e88a3c; }
+  .nav-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav-item { background: #252525; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; color: #999; }
+  .contact-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .contact-item { font-size: 0.9rem; }
+  .contact-item span { color: #e88a3c; }
+  .logo-preview { margin-bottom: 16px; }
+  .logo-preview img { height: 60px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Brand Identity Card</h1>
+  <p style="text-align:center;color:#888;margin-bottom:40px;font-size:1.2rem;">Tutoring Club — <span style="color:#e88a3c">tutoringclub.com</span></p>
+
+  <!-- Color Palette -->
+  <div class="card">
+    <h2>Color Palette</h2>
+    <div class="swatch-row">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#e88a3c;"></div>
+        <div class="swatch-name">Primary / Warm Orange</div>
+        <div class="swatch-hex">#e88a3c</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#f4a556;"></div>
+        <div class="swatch-name">Accent / Soft Orange</div>
+        <div class="swatch-hex">#f4a556</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#3a7bd5;"></div>
+        <div class="swatch-name">Blue / Trust</div>
+        <div class="swatch-hex">#3a7bd5</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#fff;"></div>
+        <div class="swatch-name">White / Clean</div>
+        <div class="swatch-hex">#ffffff</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1a1a1a;"></div>
+        <div class="swatch-name">Dark / Headlines</div>
+        <div class="swatch-hex">#1a1a1a</div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:linear-gradient(135deg, #e88a3c 0%, #f4a556 50%, #3a7bd5 100%);"></div>
+        <div class="swatch-name">Gradient</div>
+        <div class="swatch-hex">Orange → Blue</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div class="card">
+    <h2>Typography</h2>
+    <div style="margin-bottom:20px;">
+      <div class="font-sample" style="font-family: 'Outfit', sans-serif;">Outfit</div>
+      <div class="font-meta">Primary — Heading &amp; body (inferred from site usage)</div>
+    </div>
+    <div>
+      <div class="font-sample" style="font-family: 'Playfair Display', serif;">Playfair Display</div>
+      <div class="font-meta">Secondary — Headline accent, elegance contrast</div>
+    </div>
+    <div style="margin-top:16px;">
+      <div class="font-sample" style="font-family: monospace; font-size: 1.4rem;">JetBrains Mono</div>
+      <div class="font-meta">Code/terminal aesthetic for interactive modules (cinematic)</div>
+    </div>
+  </div>
+
+  <!-- Brand Copy -->
+  <div class="card">
+    <h2>Brand Copy</h2>
+    <div class="copy-item">
+      <div class="copy-label">Headline</div>
+      <div class="copy-value">We Give Students THE TOOLS TO SUCCEED</div>
+    </div>
+    <div class="copy-item">
+      <div class="copy-label">Subheadline</div>
+      <div class="copy-value">Pre K–High School</div>
+    </div>
+    <div class="copy-item">
+      <div class="copy-label">Tagline</div>
+      <div class="copy-value">From early learning to college preparation, Tutoring Club provides the opportunity for every student to become a confident, self motivated learner for life.</div>
+    </div>
+    <div class="copy-item">
+      <div class="copy-label">CTA</div>
+      <div class="copy-value">Find A Center · Learn More · Free Consultation</div>
+    </div>
+  </div>
+
+  <!-- Services & Programs -->
+  <div class="card">
+    <h2>Services &amp; Programs</h2>
+    <div class="services">
+      <span class="service-tag">Phonics &amp; Sight Words</span>
+      <span class="service-tag">Reading</span>
+      <span class="service-tag">Math</span>
+      <span class="service-tag">Writing</span>
+      <span class="service-tag">School Support</span>
+      <span class="service-tag">College Prep</span>
+      <span class="service-tag">SAT/ACT Prep</span>
+      <span class="service-tag">Study Skills</span>
+      <span class="service-tag">Pre K – 1st Grade</span>
+      <span class="service-tag">2nd – 5th Grade</span>
+      <span class="service-tag">6th – 8th Grade</span>
+      <span class="service-tag">High School</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="card">
+    <h2>Site Structure</h2>
+    <div class="nav-grid">
+      <span class="nav-item">How It Works</span>
+      <span class="nav-item">Subjects</span>
+      <span class="nav-item">Grade Levels</span>
+      <span class="nav-item">Testimonials</span>
+      <span class="nav-item">Own A TC</span>
+      <span class="nav-item">FAQs</span>
+      <span class="nav-item">Blog</span>
+      <span class="nav-item">Careers</span>
+      <span class="nav-item">Contact Us</span>
+      <span class="nav-item">Locations</span>
+    </div>
+  </div>
+
+  <!-- Contact Information -->
+  <div class="card">
+    <h2>Contact Info</h2>
+    <div class="contact-info">
+      <div class="contact-item"><span>Phone:</span> 1-888-To-Tutor</div>
+      <div class="contact-item"><span>Email:</span> contactus@tutoringclub.com</div>
+      <div class="contact-item"><span>Franchises:</span> 80+ locations nationwide</div>
+      <div class="contact-item"><span>Type:</span> Education / Tutoring</div>
+    </div>
+  </div>
+
+  <!-- Recommended Theme -->
+  <div class="card">
+    <h2>Cinematic Theme Recommendation</h2>
+    <div class="theme-recommend">
+      <p style="color:#ccc;font-size:1rem;"><strong style="color:#e88a3c">Theme:</strong> Warm Light — Cream/off-white backgrounds with warm orange accents and navy blue contrast</p>
+      <p style="color:#ccc;font-size:1rem;margin-top:8px;"><strong style="color:#e88a3c">Vibe:</strong> Academic excellence, nurturing growth, confidence building. Premium education brand.</p>
+      <p style="color:#ccc;font-size:1rem;margin-top:8px;"><strong style="color:#e88a3c">Hero Animation:</strong> Open book with pages transforming into a glowing path leading to a university/achievements scene</p>
+      <p style="color:#ccc;font-size:1rem;margin-top:8px;"><strong style="color:#e88a3c">Suggested Modules:</strong> Odometer Counter (stats), Sticky Stack (programs by grade), Text Scramble (headline reveal), Spotlight Border Cards (service cards)</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

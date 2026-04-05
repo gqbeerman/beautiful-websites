@@ -1,0 +1,11 @@
+{
+  "brandName": "Beautiful Websites Console",
+  "agents": [
+    {
+      "id": "beautiful-websites",
+      "name": "Beautiful Websites",
+      "color": "#58abf5",
+      "icon": "Spark"
+    }
+  ]
+}

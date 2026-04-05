@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RGB Nail Salon — Manicure | Pedicure | Acrylic | Waxing — Brentwood, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0A1014;
+  --card: #121A1F;
+  --accent: #5EADB5;
+  --text: #E8F0F2;
+  --muted: #7A9098;
+  --accent-glow: rgba(94, 173, 181, 0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(90%, 1100px);
+  padding: 14px 32px;
+  background: rgba(18, 26, 31, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(94, 173, 181, 0.12);
+  border-radius: 100px;
+  transition: all 0.4s ease;
+}
+.navbar.scrolled {
+  background: rgba(18, 26, 31, 0.95);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+.navbar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.navbar-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.navbar-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.navbar-links a:hover { color: var(--accent); }
+.navbar-cta {
+  padding: 10px 24px;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.navbar-cta:hover {
+  transform: scale(1.03) translateY(-1px);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 140px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1604654894610-df63bc536371?w=1920&h=1080&fit=crop&q=80') center/cover no-repeat;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,16,20,0.5) 0%, rgba(10,16,20,0.85) 60%, var(--bg) 100%);
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+.hero-label {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.08;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.hero-title em { color: var(--accent); font-style: italic; }
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 480px;
+}
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  padding: 14px 36px;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn-primary:hover { transform: scale(1.03) translateY(-1px); box-shadow: 0 8px 30px var(--accent-glow); }
+.btn-outline {
+  padding: 14px 36px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(138,141,142,0.3);
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* SECTIONS */
+.section {
+  padding: 120px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 60px;
+}
+
+/* SERVICES GRID - 3 column */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.service-card {
+  background: var(--card);
+  border: 1px solid rgba(94,173,181,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.4s, box-shadow 0.4s;
+  opacity: 1 !important;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+.service-card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+.service-card-body {
+  padding: 28px;
+}
+.service-card-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+}
+.service-card-body p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* PHILOSOPHY */
+.philosophy {
+  background: var(--card);
+  border-top: 1px solid rgba(94,173,181,0.08);
+  border-bottom: 1px solid rgba(94,173,181,0.08);
+}
+.philosophy .section { max-width: 1200px; }
+.philosophy-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+.philosophy-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.philosophy-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+.philosophy-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.philosophy-features li .check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.philosophy-features li .check i { width: 12px; height: 12px; color: var(--accent); }
+
+/* CONTACT */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.contact-info { display: flex; flex-direction: column; gap: 28px; }
+.contact-item {
+  display: flex;
+  gap: 16px;
+}
+.contact-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon i { width: 20px; height: 20px; color: var(--accent); }
+.contact-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+.contact-item p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+.contact-item a { color: var(--accent); text-decoration: none; }
+.contact-item a:hover { text-decoration: underline; }
+.contact-map {
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 320px;
+  background: var(--card);
+  border: 1px solid rgba(94,173,181,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+/* FOOTER */
+.footer {
+  padding: 40px;
+  text-align: center;
+  border-top: 1px solid rgba(122,144,152,0.15);
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer p { font-size: 0.85rem; color: var(--muted); }
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.footer-socials a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid rgba(122,144,152,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s;
+}
+.footer-socials a:hover { border-color: var(--accent); color: var(--accent); }
+.footer-socials a i { width: 18px; height: 18px; }
+
+@media (max-width: 768px) {
+  .navbar { padding: 12px 20px; width: 95%; }
+  .navbar-links { display: none; }
+  .hero { padding: 120px 24px 60px; }
+  .section { padding: 80px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .philosophy-inner { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-logo">RGB Nail Salon</div>
+  <ul class="navbar-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://www.facebook.com/RGBNailSalon" target="_blank" class="navbar-cta">Book Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <span class="hero-label">Brentwood, California</span>
+    <h1 class="hero-title">Where beauty meets <em>relaxation</em></h1>
+    <p class="hero-desc">Located in the heart of Brentwood, RGB Nail Salon offers exceptional manicures, pedicures, acrylics, and waxing in a warm, inviting atmosphere tailored to your individual needs.</p>
+    <div class="hero-btns">
+      <a href="https://www.facebook.com/RGBNailSalon" target="_blank" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <p class="section-label">What We Offer</p>
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-desc">From classic manicures to full sets and waxing, every treatment is designed with care and precision — because your nails deserve nothing less.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <img class="service-card-img" src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&h=400&fit=crop&q=80" alt="Manicure" loading="lazy">
+      <div class="service-card-body">
+        <h3>Manicure</h3>
+        <p>Classic and gel manicures that leave your hands looking polished and refined. Choose from our curated collection of colors.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img class="service-card-img" src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=600&h=400&fit=crop&q=80" alt="Pedicure" loading="lazy">
+      <div class="service-card-body">
+        <h3>Pedicure</h3>
+        <p>Relaxing pedicures with hot towels, sugar scrubs, and your choice of polish. Pamper your feet from start to finish.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-body">
+        <h3>Acrylic &amp; Nail Enhancement</h3>
+        <p>Full sets, fill-ins, and gel acrylic in every style — French tips, colors, and custom designs.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-body">
+        <h3>Waxing</h3>
+        <p>Professional waxing services for a smooth, long-lasting finish. Warm, precise, and gentle on skin.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-body">
+        <h3>Facials</h3>
+        <p>Rejuvenating facials tailored to your skin type. Leave feeling refreshed with a radiant glow.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-card-body">
+        <h3>Children's Services</h3>
+        <p>Manicures and pedicures designed for kids under 10 — gentle, fun, and perfect for little hands and feet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy" id="about">
+  <div class="section">
+    <div class="philosophy-inner">
+      <div>
+        <p class="section-label">Why Choose Us</p>
+        <h2 class="section-title">A salon for <em>everyone</em></h2>
+        <p class="section-desc" style="margin-bottom:0;">At RGB Nail Salon, our goal is simple: make you feel good about choosing us. Each treatment is tailored especially to the client's individual needs in a wonderfully warm and inviting atmosphere where you can relax and unwind with friends.</p>
+      </div>
+      <img class="philosophy-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&h=600&fit=crop&q=80" alt="Relaxation" loading="lazy">
+    </div>
+    <ul class="philosophy-features" style="max-width:800px;margin:48px auto 0;">
+      <li><span class="check"><i data-lucide="check"></i></span> Exceptional customer service in a warm atmosphere</li>
+      <li><span class="check"><i data-lucide="check"></i></span> Treatments tailored to individual needs</li>
+      <li><span class="check"><i data-lucide="check"></i></span> A unique space to relax and unwind with friends</li>
+      <li><span class="check"><i data-lucide="check"></i></span> Convenient corner location in Brentwood, CA 94513</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Visit Us</h2>
+  <p class="section-desc">Conveniently located in Brentwood — stop by or reach out to book your next visit.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon"><i data-lucide="map-pin"></i></div>
+        <div>
+          <h4>Location</h4>
+          <p>Brentwood, CA 94513</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i data-lucide="phone"></i></div>
+        <div>
+          <h4>Phone</h4>
+          <p><a href="tel:+15109339880">Call Us</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i data-lucide="mail"></i></div>
+        <div>
+          <h4>Email</h4>
+          <p><a href="mailto:csg@rgbnailsalon.com">csg@rgbnailsalon.com</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i data-lucide="share-2"></i></div>
+        <div>
+          <h4>Follow</h4>
+          <p><a href="https://www.facebook.com/RGBNailSalon" target="_blank">Facebook</a> · <a href="https://www.instagram.com/rgbnailsalon" target="_blank">Instagram</a> · <a href="https://www.yelp.com/biz/rgb-nail-salon-brentwood" target="_blank">Yelp</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-map">
+      <a href="https://maps.google.com/?q=RGB+Nail+Salon+Brentwood+CA" target="_blank" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <i data-lucide="map" style="width:48px;height:48px;opacity:0.4;"></i>
+        <span style="font-size:0.9rem;">Open in Google Maps</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-socials">
+      <a href="https://www.facebook.com/RGBNailSalon" target="_blank"><i data-lucide="facebook"></i></a>
+      <a href="https://www.instagram.com/rgbnailsalon" target="_blank"><i data-lucide="instagram"></i></a>
+      <a href="https://www.yelp.com/biz/rgb-nail-salon-brentwood" target="_blank"><i data-lucide="star"></i></a>
+    </div>
+    <p>&copy; <span id="year"></span> RGB Nail Salon. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+try { lucide.createIcons(); } catch(e) {}
+document.getElementById('year').textContent = new Date().getFullYear();
+
+gsap.registerPlugin(ScrollTrigger);
+
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// GSAP animations
+const cards = document.querySelectorAll('.service-card');
+cards.forEach((card, i) => {
+  gsap.fromTo(card,
+    { opacity: 0, y: 40 },
+    { opacity: 1, y: 0, duration: 0.6, delay: i * 0.08,
+      scrollTrigger: { trigger: card, start: 'top 85%' }
+    }
+  );
+});
+
+gsap.fromTo('.hero-inner > *',
+  { opacity: 0, y: 30 },
+  { opacity: 1, y: 0, duration: 0.7, stagger: 0.12, ease: 'power2.out' }
+);
+
+gsap.utils.toArray('.section-title').forEach(el => {
+  gsap.fromTo(el, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6,
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+gsap.utils.toArray('.philosophy-inner > *').forEach(el => {
+  gsap.fromTo(el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7,
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+gsap.utils.toArray('.contact-item').forEach((el, i) => {
+  gsap.fromTo(el, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, delay: i * 0.1,
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+// Magnetic button hover
+document.querySelectorAll('.btn-primary, .navbar-cta').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2;
+    const y = e.clientY - r.top - r.height / 2;
+    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+});
+</script>
+
+</body>
+</html>

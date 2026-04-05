@@ -1,0 +1,26 @@
+[
+  {
+    "name": "RGB Nail Salon",
+    "email": "csg@rgbnailsalon.com",
+    "website": "https://rgbnailsalon.com/",
+    "qualify": "YES",
+    "reason": "Generic stock hero (feet + lotus with no brand identity), flat thumbnail gallery grid with no visual hierarchy, no CTA above the fold, template-like 2010s layout, bland typography and basic rectangular buttons.",
+    "screenshotPath": "screenshots/rgb-nail-salon.png"
+  },
+  {
+    "name": "Brentwood nail & Spa",
+    "email": "hangnghiem2012@yahoo.com",
+    "website": "https://brentwoodnailandspa.com/",
+    "qualify": "YES",
+    "reason": "Generic feather hero unrelated to the brand, disjointed content sections mixing unrelated imagery (beauty products, cucumber slice, Seah logo), no premium feel, dated 2010s spacing and typography, no clear CTA.",
+    "screenshotPath": "screenshots/brentwood-nail-spa.png"
+  },
+  {
+    "name": "UMEE NAILS & SPA",
+    "email": "nailsbyumee@gmail.com",
+    "website": "https://umeenailsspa.com/",
+    "qualify": "YES",
+    "reason": "Dark hero with logo but no atmosphere or brand personality, beige service-menu pricing tables feel dated, basic gallery grid layout, no scroll-driven animations or premium interactions, generic 2010s aesthetic despite organized content.",
+    "screenshotPath": "screenshots/umee-nails-spa.png"
+  }
+]
