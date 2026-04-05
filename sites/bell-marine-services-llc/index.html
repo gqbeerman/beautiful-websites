@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bell Marine Services LLC - Elite Auto Repair & Maintenance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Base Styles */
+        :root {
+            --color-primary-dark: #121212;
+            --color-primary-light: #f8f8f8;
+            --color-text-dark: #333333;
+            --color-text-light: #eeeeee;
+            --color-accent-silver: #a0a0a0; /* Main accent for Clean Silver */
+            --color-border-subtle: #e0e0e0;
+
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 8rem; /* Macro-whitespace */
+
+            --font-syne: 'Syne', sans-serif;
+            --font-dm-sans: 'DM Sans', sans-serif;
+
+            --cubic-bezier: cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-dm-sans);
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background-color: var(--color-primary-light);
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-syne);
+            line-height: 1.2;
+            color: var(--color-primary-dark);
+        }
+
+        /* Large Typography (L3) */
+        h1 { font-size: clamp(3rem, 7vw, 6rem); font-weight: 700; }
+        h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 600; }
+        h3 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 600; }
+        p { font-size: clamp(1rem, 1.2vw, 1.25rem); }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary-dark);
+            transition: color 0.3s var(--cubic-bezier);
+        }
+
+        a:hover {
+            color: var(--color-accent-silver);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-dm-sans);
+            font-size: 1.15rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 2px solid var(--color-primary-dark);
+            color: var(--color-primary-dark);
+            background-color: transparent;
+            cursor: pointer;
+            transition: all 0.3s var(--cubic-bezier);
+            border-radius: 4px;
+        }
+
+        .btn:hover {
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn--filled {
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-light);
+            border-color: var(--color-primary-dark);
+        }
+
+        .btn--filled:hover {
+            background-color: var(--color-accent-silver);
+            border-color: var(--color-accent-silver);
+            color: var(--color-primary-dark);
+        }
+        
+        .section-padding {
+            padding-block: var(--spacing-xl); /* Macro-whitespace */
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: var(--spacing-sm) 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar__brand {
+            font-family: var(--font-syne);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary-dark);
+            letter-spacing: -0.02em;
+        }
+        .navbar__brand span {
+            color: var(--color-accent-silver);
+        }
+
+        .navbar__nav {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .navbar__nav-link {
+            font-weight: 500;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            position: relative;
+        }
+
+        .navbar__nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent-silver);
+            transition: width 0.3s var(--cubic-bezier);
+        }
+
+        .navbar__nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section (Asymmetric/Split Layout) */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr; /* Asymmetric split */
+            align-items: center;
+            padding-top: 100px; /* Offset for fixed navbar */
+            overflow: hidden;
+            background-color: var(--color-primary-dark);
+        }
+
+        .hero__content {
+            padding: var(--spacing-xl) var(--spacing-md) var(--spacing-xl) var(--spacing-xl);
+            color: var(--color-text-light);
+            z-index: 2;
+        }
+
+        .hero__content h1 {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+            max-width: 600px;
+        }
+
+        .hero__content p {
+            color: var(--color-accent-silver);
+            margin-bottom: var(--spacing-lg);
+            max-width: 550px;
+            font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+        }
+
+        .hero__cta-group {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        .hero__cta-group .btn {
+            border-color: var(--color-accent-silver);
+            color: var(--color-text-light);
+        }
+        .hero__cta-group .btn:hover {
+            color: var(--color-primary-dark);
+            background-color: var(--color-accent-silver);
+            border-color: var(--color-accent-silver);
+        }
+        .hero__cta-group .btn--filled {
+            background-color: var(--color-accent-silver);
+            color: var(--color-primary-dark);
+            border-color: var(--color-accent-silver);
+        }
+        .hero__cta-group .btn--filled:hover {
+            background-color: var(--color-text-light);
+            border-color: var(--color-text-light);
+        }
+
+        .hero__image-wrapper {
+            position: relative;
+            height: 100%;
+            min-height: 600px;
+        }
+
+        .hero__image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) brightness(0.6);
+            transform: translateX(-5%); /* Slightly offset image for dynamic feel */
+        }
+
+        /* Services Section (Asymmetric Grid) */
+        .services {
+            background-color: var(--color-primary-light);
+        }
+
+        .services__header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .services__header h2 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .services__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .service-card {
+            background-color: #fff;
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s var(--cubic-bezier), box-shadow 0.3s var(--cubic-bezier);
+            border: 1px solid var(--color-border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card__icon {
+            font-size: 3rem;
+            color: var(--color-accent-silver);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .service-card h3 {
+            margin-bottom: var(--spacing-xs);
+        }
+        .service-card p {
+            font-size: 1.05rem;
+            color: var(--color-text-dark);
+        }
+        .service-card .btn {
+            margin-top: var(--spacing-md);
+            align-self: flex-start;
+            padding: 0.8rem 1.8rem;
+            font-size: 1rem;
+            border-color: var(--color-accent-silver);
+            color: var(--color-accent-silver);
+        }
+        .service-card .btn:hover {
+            background-color: var(--color-accent-silver);
+            color: var(--color-primary-dark);
+        }
+
+        /* Philosophy Section (Asymmetric Layout) */
+        .philosophy {
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-light);
+        }
+
+        .philosophy .container {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr; /* Asymmetric layout */
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .philosophy__content h2 {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .philosophy__content p {
+            font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+            margin-bottom: var(--spacing-md);
+            color: var(--color-accent-silver);
+        }
+        .philosophy__content p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .philosophy__image-wrapper {
+            position: relative;
+            min-height: 400px;
+        }
+        .philosophy__image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(50%) brightness(0.7);
+            border-radius: 8px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--color-primary-light);
+        }
+
+        .contact .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: start;
+        }
+
+        .contact__info h2 {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .contact__detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-md);
+            gap: var(--spacing-sm);
+        }
+        .contact__detail i {
+            font-size: 1.8rem;
+            color: var(--color-accent-silver);
+            min-width: 30px; /* ensure icon takes space */
+        }
+        .contact__detail p, .contact__detail a {
+            font-size: 1.15rem;
+            line-height: 1.5;
+            color: var(--color-text-dark);
+        }
+        .contact__detail a:hover {
+            color: var(--color-primary-dark);
+        }
+
+        .contact__form-wrapper {
+            background-color: #fff;
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--color-border-subtle);
+        }
+
+        .contact__form h3 {
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 500;
+            color: var(--color-primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--color-border-subtle);
+            border-radius: 4px;
+            font-family: var(--font-dm-sans);
+            font-size: 1rem;
+            color: var(--color-text-dark);
+            background-color: var(--color-primary-light);
+            transition: border-color 0.3s var(--cubic-bezier), box-shadow 0.3s var(--cubic-bezier);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-accent-silver);
+            box-shadow: 0 0 0 3px rgba(160, 160, 160, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .contact__form .btn {
+            width: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-primary-dark);
+            color: var(--color-accent-silver);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .footer__links {
+            display: flex;
+            gap: var(--spacing-lg);
+            list-style: none;
+        }
+
+        .footer__links a {
+            color: var(--color-accent-silver);
+        }
+
+        .footer__links a:hover {
+            color: var(--color-text-light);
+        }
+        .footer__brand {
+            font-family: var(--font-syne);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-text-light);
+        }
+        .footer__brand span {
+            color: var(--color-accent-silver);
+        }
+
+        /* Media Queries for responsiveness */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+            .hero__image-wrapper {
+                position: static;
+                height: 400px;
+                order: -1; /* Image appears above content on small screens */
+            }
+            .hero__image {
+                position: static;
+                transform: none;
+                height: 100%;
+                width: 100%;
+                filter: grayscale(80%) brightness(0.7);
+            }
+            .hero__content {
+                padding: var(--spacing-lg) var(--spacing-md);
+                text-align: center;
+            }
+            .hero__content h1, .hero__content p {
+                max-width: 100%;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero__cta-group {
+                justify-content: center;
+            }
+
+            .philosophy .container,
+            .contact .container {
+                grid-template-columns: 1fr;
+            }
+            .philosophy__image-wrapper {
+                order: -1;
+            }
+            .philosophy__content, .contact__info, .contact__form-wrapper {
+                text-align: center;
+            }
+            .contact__detail {
+                justify-content: center;
+            }
+            .contact__detail i {
+                min-width: unset; /* Remove fixed width for centering */
+            }
+            .contact__detail {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar__nav {
+                display: none; /* Hide nav links on small screens */
+            }
+            .navbar .container {
+                justify-content: center; /* Center brand name */
+            }
+            h1 { font-size: clamp(2.5rem, 9vw, 4.5rem); }
+            h2 { font-size: clamp(2rem, 7vw, 3.5rem); }
+            h3 { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+            p { font-size: clamp(0.95rem, 2.5vw, 1.15rem); }
+
+            .hero__cta-group {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+            }
+            .btn {
+                width: 100%;
+            }
+
+            .section-padding {
+                padding-block: var(--spacing-lg);
+            }
+        }
+
+        /* Icon styling (using Font Awesome for example) */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+    </style>
+</head>
+<body>
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // Hero section animations
+            gsap.from(".hero__content h1", { opacity: 0, y: 50, duration: 1.2, ease: "power3.out", delay: 0.3 });
+            gsap.from(".hero__content p", { opacity: 0, y: 50, duration: 1.2, ease: "power3.out", delay: 0.5 });
+            gsap.from(".hero__cta-group .btn", { opacity: 0, y: 50, stagger: 0.2, duration: 1, ease: "power3.out", delay: 0.7 });
+            gsap.from(".hero__image", { opacity: 0, scale: 1.05, duration: 1.5, ease: "power3.out", delay: 0.2 });
+
+            // Section scroll animations
+            gsap.utils.toArray(".section-padding").forEach(section => {
+                let targets;
+                if (section.id === "services") {
+                    targets = section.querySelectorAll(".services__header, .service-card");
+                } else if (section.id === "philosophy") {
+                    targets = section.querySelectorAll(".philosophy__content > *, .philosophy__image");
+                } else if (section.id === "contact") {
+                    targets = section.querySelectorAll(".contact__info > *, .contact__form-wrapper");
+                } else {
+                    targets = section.children; // Fallback for other sections (e.g. if new section added)
+                }
+
+                gsap.from(targets, {
+                    opacity: 0,
+                    y: 80,
+                    stagger: 0.1,
+                    duration: 1.2,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse",
+                    }
+                });
+            });
+
+            // Navbar fade-in
+            gsap.from(".navbar", { opacity: 0, y: -100, duration: 0.8, ease: "power2.out", delay: 0.1 });
+        });
+    </script>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar__brand">Bell Marine <span>Services</span></a>
+            <ul class="navbar__nav">
+                <li><a href="#services" class="navbar__nav-link">Services</a></li>
+                <li><a href="#philosophy" class="navbar__nav-link">Our Philosophy</a></li>
+                <li><a href="#contact" class="navbar__nav-link">Contact</a></li>
+                <li><a href="#" class="btn">Schedule Service</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero__content">
+            <h1>Precision Auto Care, Unwavering Trust.</h1>
+            <p>At Bell Marine Services, we combine cutting-edge diagnostics with meticulous craftsmanship. Your vehicle's optimal performance and your peace of mind are our highest priorities.</p>
+            <div class="hero__cta-group">
+                <a href="#services" class="btn btn--filled">Explore Services</a>
+                <a href="#contact" class="btn">Schedule Appointment</a>
+            </div>
+        </div>
+        <div class="hero__image-wrapper">
+            <img src="https://source.unsplash.com/1600x900/?mechanic,car-repair" alt="Mechanic working on a car engine" class="hero__image">
+        </div>
+    </header>
+
+    <section id="services" class="services section-padding">
+        <div class="container">
+            <div class="services__header">
+                <h2>Our Expertise Under the Hood.</h2>
+                <p>From routine maintenance to complex repairs, our ASE-certified technicians ensure your vehicle runs flawlessly. We use only OEM or equivalent parts.</p>
+            </div>
+            <div class="services__grid">
+                <div class="service-card">
+                    <i class="fas fa-diagnoses service-card__icon"></i>
+                    <h3>Advanced Diagnostics</h3>
+                    <p>Pinpoint issues quickly and accurately with our state-of-the-art diagnostic equipment, saving you time and money.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-car-battery service-card__icon"></i>
+                    <h3>Brake & Suspension</h3>
+                    <p>Ensure your safety and comfort with expert brake system overhauls, shock & strut replacement, and alignment services.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-oil-can service-card__icon"></i>
+                    <h3>Oil Change & Filters</h3>
+                    <p>Regular maintenance, including synthetic oil changes and filter replacements, extends engine life and boosts efficiency.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tire service-card__icon"></i>
+                    <h3>Tire Services</h3>
+                    <p>From new tire sales and installation to rotation, balancing, and puncture repair, we keep you safely on the road.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-engine service-card__icon"></i>
+                    <h3>Engine Repair & Tune-ups</h3>
+                    <p>Comprehensive engine repairs, fuel system cleaning, and performance tune-ups to restore your vehicle's power and reliability.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-car-on service-card__icon"></i>
+                    <h3>Pre-Purchase Inspections</h3>
+                    <p>Making a smart investment? Our thorough inspections uncover potential issues before you buy, providing complete transparency.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophy" class="philosophy section-padding">
+        <div class="container">
+            <div class="philosophy__content">
+                <h2>Our Philosophy: Driven by Integrity, Built on Trust.</h2>
+                <p>At Bell Marine Services, we believe in a transparent approach to auto repair. We provide clear explanations, honest recommendations, and always obtain your approval before any work begins. Our commitment is to your satisfaction and the longevity of your vehicle.</p>
+                <p>We invest in continuous training and the latest technology to ensure every repair meets the highest industry standards. With a focus on preventive maintenance, we help you avoid costly breakdowns and keep your car performing at its peak.</p>
+                <a href="#contact" class="btn btn--filled">Meet Our Team</a>
+            </div>
+            <div class="philosophy__image-wrapper">
+                <img src="https://source.unsplash.com/1200x800/?auto-repair,mechanic-working" alt="Mechanic inspecting a car" class="philosophy__image">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <div class="contact__info">
+                <h2>Connect With Our Auto Experts.</h2>
+                <p>Ready to experience premium auto service? Reach out to us, or visit our shop. We're here to help you get back on the road with confidence.</p>
+                <div class="contact__detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>123 Bell Lane, Seaport City, SC 29401</p>
+                </div>
+                <div class="contact__detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <p><a href="tel:+11234567890">(123) 456-7890</a></p>
+                </div>
+                <div class="contact__detail">
+                    <i class="fas fa-envelope"></i>
+                    <p><a href="mailto:info@bellmarineservices.com">info@bellmarineservices.com</a></p>
+                </div>
+                <div class="contact__detail">
+                    <i class="fas fa-clock"></i>
+                    <p>Mon - Fri: 8:00 AM - 5:00 PM<br>Saturday: By Appointment</p>
+                </div>
+            </div>
+            <div class="contact__form-wrapper">
+                <form class="contact__form">
+                    <h3>Schedule Your Service Now</h3>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Preferred Service</label>
+                        <input type="text" id="service" name="service" placeholder="e.g., Oil Change, Brake Inspection">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="5"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--filled">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 <span class="footer__brand">Bell Marine <span>Services</span></span>. All rights reserved.</p>
+            <ul class="footer__links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#contact">Sitemap</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

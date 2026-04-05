@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dollar General Auto Repair - Premium Service in Stockbridge, GA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --color-primary-dark: hsl(210, 20%, 15%); /* Dark Grey, industrial base */
+            --color-primary-light: hsl(0, 0%, 95%); /* Off-white for contrast */
+            --color-accent-orange: hsl(25, 85%, 50%); /* Industrial Orange */
+            --color-accent-orange-dark: hsl(25, 85%, 40%); /* Darker Orange for hover */
+            --color-text-dark: hsl(210, 10%, 25%); /* Main body text */
+            --color-text-light: hsl(0, 0%, 100%); /* Text on dark backgrounds */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Roboto', sans-serif;
+            --section-spacing: 7rem; /* Macro-whitespace between sections */
+            --border-radius-soft: 0.5rem;
+            --transition-duration: 0.4s;
+            --transition-easing: cubic-bezier(0.32, 0.72, 0, 1); /* Smooth animation curve */
+        }
+
+        /* Base Styles */
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-dark);
+            margin: 0;
+            line-height: 1.6;
+            background-color: var(--color-primary-light);
+            scroll-behavior: smooth;
+            overflow-x: hidden; /* Prevent horizontal scroll due to off-screen elements/animations */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--color-primary-dark);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 4.8rem; }
+        h2 { font-size: 3.5rem; }
+        h3 { font-size: 2.2rem; }
+        a {
+            color: var(--color-accent-orange);
+            text-decoration: none;
+            transition: color var(--transition-duration) var(--transition-easing);
+        }
+        a:hover {
+            color: var(--color-accent-orange-dark);
+        }
+        p {
+            margin-bottom: 1.5rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--color-accent-orange);
+            color: var(--color-text-light);
+            padding: 1rem 2.5rem;
+            border-radius: var(--border-radius-soft);
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: background-color var(--transition-duration) var(--transition-easing), transform var(--transition-duration) var(--transition-easing);
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: var(--color-accent-orange-dark);
+            transform: translateY(-2px);
+        }
+        .section-padding {
+            padding-top: var(--section-spacing);
+            padding-bottom: var(--section-spacing);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--color-primary-dark);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-text-light);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        .navbar-nav {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 2.5rem;
+        }
+        .navbar-nav a {
+            color: var(--color-text-light);
+            font-weight: 400;
+            font-size: 1.05rem;
+            position: relative;
+            padding-bottom: 0.3rem;
+        }
+        .navbar-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent-orange);
+            transition: width var(--transition-duration) var(--transition-easing);
+        }
+        .navbar-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section (Asymmetric/Split) */
+        .hero {
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-light);
+            padding: 8rem 0; /* Generous padding */
+            min-height: 85vh; /* Ensure it takes up most of the viewport */
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-text {
+            flex: 1;
+            padding-right: 2rem;
+        }
+        .hero-text h1 {
+            color: var(--color-text-light);
+            font-size: 4.8rem; /* Large and impactful */
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        .hero-text p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            color: hsl(0, 0%, 80%);
+        }
+        .hero-image {
+            flex: 1;
+            position: relative;
+            height: 550px; /* Fixed height for image container */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: rotate(-3deg) scale(1.05); /* Slight asymmetry and scale */
+            margin-right: -10rem; /* Overlap right for asymmetric feel */
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: var(--border-radius-soft);
+            transform: rotate(3deg) scale(1.05); /* Counter-rotate to straighten image within tilted container */
+        }
+
+        /* Services Section (Asymmetric Grid / Zig-zag) */
+        .services {
+            background-color: var(--color-primary-light);
+        }
+        .services .container {
+            max-width: 1300px; /* Slightly wider container for asymmetric grid to breathe */
+        }
+        .services h2 {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* Two columns for desktop */
+            gap: 4rem 3.5rem; /* Vertical and horizontal gap */
+            align-items: center;
+        }
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            background-color: #fff;
+            padding: 2.5rem;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform var(--transition-duration) var(--transition-easing), box-shadow var(--transition-duration) var(--transition-easing);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+        .service-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--color-accent-orange);
+            flex-shrink: 0;
+        }
+        .service-item-text h3 {
+            margin-top: 0;
+            color: var(--color-accent-orange);
+            font-size: 1.8rem;
+        }
+        .service-item-text p {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Asymmetric grid overrides for zig-zag effect */
+        .service-grid .service-item:nth-child(odd) {
+            grid-column: 1 / 2;
+            justify-self: end; /* Aligns to the right in its grid column */
+            max-width: 600px; /* Control width */
+            transform: translateX(-4rem); /* Offset odd items to the left */
+        }
+        .service-grid .service-item:nth-child(even) {
+            grid-column: 2 / 3;
+            justify-self: start; /* Aligns to the left in its grid column */
+            max-width: 600px; /* Control width */
+            transform: translateX(4rem); /* Offset even items to the right */
+        }
+        /* Reorder content for visual zig-zag */
+        .service-grid .service-item:nth-child(odd) .service-item-text {
+             order: 1; /* Text comes before image */
+        }
+        .service-grid .service-item:nth-child(odd) img {
+             order: 2; /* Image comes after text */
+        }
+        /* Ensure consistent gap around image */
+        .service-grid .service-item:nth-child(even) img {
+             margin-right: 1.5rem;
+        }
+        .service-grid .service-item:nth-child(odd) img {
+             margin-left: 1.5rem;
+        }
+
+
+        /* Philosophy Section */
+        .philosophy {
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-light);
+            position: relative;
+        }
+        .philosophy .container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+        .philosophy-image {
+            flex: 1;
+            position: relative;
+            height: 500px;
+            border-radius: var(--border-radius-soft);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: rotate(2deg) scale(1.03); /* Asymmetry */
+            margin-left: -8rem; /* Overlap left */
+        }
+        .philosophy-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: rotate(-2deg) scale(1.03); /* Counter-rotate */
+        }
+        .philosophy-content {
+            flex: 1;
+            padding-left: 2rem;
+        }
+        .philosophy-content h2 {
+            color: var(--color-text-light);
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+        }
+        .philosophy-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: hsl(0, 0%, 85%);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--color-primary-light);
+        }
+        .contact .container {
+            display: flex;
+            gap: 4rem;
+            align-items: flex-start;
+            flex-wrap: wrap; /* Allow columns to wrap on smaller screens */
+        }
+        .contact h2 {
+            margin-bottom: 4rem;
+            text-align: center;
+            width: 100%; /* Ensure heading takes full width */
+        }
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 350px; /* Minimum width before wrapping */
+        }
+        .contact-info h3 {
+            color: var(--color-accent-orange);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        .contact-info ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 2rem;
+        }
+        .contact-info ul li {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start; /* Align text to top if multiple lines */
+            color: var(--color-text-dark);
+        }
+        .contact-info ul li strong {
+            color: var(--color-primary-dark);
+            width: 100px; /* Align content nicely */
+            flex-shrink: 0;
+            margin-right: 0.5rem;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background-color: #fff;
+            padding: 3rem;
+            border-radius: var(--border-radius-soft);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .contact-form label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: var(--color-primary-dark);
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid hsl(210, 10%, 80%);
+            border-radius: var(--border-radius-soft);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color var(--transition-duration) var(--transition-easing), box-shadow var(--transition-duration) var(--transition-easing);
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--color-accent-orange);
+            box-shadow: 0 0 0 3px hsla(25, 85%, 50%, 0.2);
+        }
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .contact-form button {
+            align-self: flex-start; /* Button align to left */
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-primary-dark);
+            color: hsl(0, 0%, 70%);
+            padding: 3rem 0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .footer-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .footer-nav a {
+            color: hsl(0, 0%, 70%);
+            transition: color var(--transition-duration) var(--transition-easing);
+        }
+        .footer-nav a:hover {
+            color: var(--color-accent-orange);
+        }
+        .footer p {
+            margin: 0.5rem 0;
+        }
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-text-light);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        /* GSAP specific styles to prepare elements for animation */
+        .gs_reveal {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+            .hero-text {
+                padding-right: 0;
+            }
+            .hero-text h1 {
+                font-size: 3.8rem;
+            }
+            .hero-image {
+                margin: 0;
+                transform: none; /* Reset asymmetry */
+                height: 400px;
+                width: 100%;
+            }
+            .hero-image img {
+                transform: none; /* Reset counter-rotation */
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr; /* Single column on medium screens */
+            }
+            .service-grid .service-item:nth-child(odd),
+            .service-grid .service-item:nth-child(even) {
+                grid-column: 1 / 2;
+                justify-self: center; /* Center items */
+                max-width: 600px; /* Maintain max-width */
+                transform: none; /* Reset all offsets */
+            }
+            .service-item {
+                flex-direction: column; /* Stack image and text */
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .service-item img {
+                margin: 0 auto; /* Center image */
+                order: 1; /* Image first */
+            }
+            .service-item-text {
+                order: 2; /* Text second */
+            }
+            /* Reset specific reordering for odd items as they are now stacked */
+            .service-grid .service-item:nth-child(odd) .service-item-text,
+            .service-grid .service-item:nth-child(odd) img {
+                order: unset; /* Revert explicit order */
+            }
+            .service-grid .service-item:nth-child(odd) img,
+            .service-grid .service-item:nth-child(even) img {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .philosophy .container {
+                flex-direction: column-reverse; /* Text first, then image on mobile */
+                text-align: center;
+                gap: 2rem;
+            }
+            .philosophy-image {
+                margin: 0;
+                transform: none;
+                height: 400px;
+                width: 100%;
+            }
+            .philosophy-image img {
+                transform: none;
+            }
+            .philosophy-content {
+                padding-left: 0;
+            }
+            .philosophy-content h2 {
+                font-size: 2.8rem;
+            }
+
+            .contact .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-info, .contact-form {
+                width: 100%;
+                max-width: 600px;
+            }
+            .contact h2 {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .navbar-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem 1.5rem;
+            }
+            .hero {
+                padding: 6rem 0;
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+            .section-padding {
+                padding-top: 5rem;
+                padding-bottom: 5rem;
+            }
+            h1 { font-size: 3.5rem; }
+            h2 { font-size: 2.5rem; }
+            h3 { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-image {
+                height: 300px;
+            }
+            .service-item img {
+                width: 90px;
+                height: 90px;
+            }
+            .service-item {
+                padding: 2rem 1.5rem;
+            }
+            .philosophy-image {
+                height: 300px;
+            }
+            .philosophy-content h2 {
+                font-size: 2rem;
+            }
+            .contact-form form {
+                padding: 2rem;
+            }
+            .btn {
+                padding: 0.8rem 2rem;
+            }
+            .footer-nav {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="navbar-brand">Dollar General Auto Repair</a>
+            <ul class="navbar-nav">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#philosophy">Our Philosophy</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-content">
+            <div class="hero-text gs_reveal">
+                <h1>Expert Auto Care for Your Peace of Mind</h1>
+                <p>At Dollar General Auto Repair, we combine precision diagnostics with skilled craftsmanship to ensure your vehicle performs flawlessly. Trust us for reliable service that goes the extra mile.</p>
+                <a href="#contact" class="btn">Schedule Service Today</a>
+            </div>
+            <div class="hero-image gs_reveal gs_reveal_fromRight">
+                <img src="https://source.unsplash.com/1000x800/?car-repair,mechanic-working" alt="Mechanic working on a car engine">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section-padding" id="services">
+        <div class="container">
+            <h2 class="gs_reveal">Our Comprehensive Services</h2>
+            <div class="service-grid">
+                <div class="service-item gs_reveal gs_reveal_fromLeft">
+                    <img src="https://source.unsplash.com/150x150/?engine-diagnostics" alt="Engine Diagnostics">
+                    <div class="service-item-text">
+                        <h3>Advanced Engine Diagnostics</h3>
+                        <p>Utilizing cutting-edge technology to accurately pinpoint issues and ensure efficient repairs for all makes and models.</p>
+                    </div>
+                </div>
+                <div class="service-item gs_reveal gs_reveal_fromRight">
+                    <img src="https://source.unsplash.com/150x150/?oil-change,car-maintenance" alt="Oil Change">
+                    <div class="service-item-text">
+                        <h3>Routine Oil & Fluid Service</h3>
+                        <p>Essential maintenance to keep your engine running smoothly, extend vehicle life, and maintain peak performance.</p>
+                    </div>
+                </div>
+                <div class="service-item gs_reveal gs_reveal_fromLeft">
+                    <img src="https://source.unsplash.com/150x150/?brake-repair,safety" alt="Brake Service">
+                    <div class="service-item-text">
+                        <h3>Professional Brake Services</h3>
+                        <p>From pad replacement to hydraulic system checks, we ensure your braking system is reliable and safe for every journey.</p>
+                    </div>
+                </div>
+                <div class="service-item gs_reveal gs_reveal_fromRight">
+                    <img src="https://source.unsplash.com/150x150/?tire-alignment,wheels" alt="Tire Services">
+                    <div class="service-item-text">
+                        <h3>Tire Sales & Alignment</h3>
+                        <p>Expert tire installation, rotation, balancing, and precision alignment to maximize tire life and driving stability.</p>
+                    </div>
+                </div>
+                <div class="service-item gs_reveal gs_reveal_fromLeft">
+                    <img src="https://source.unsplash.com/150x150/?transmission-repair" alt="Transmission Repair">
+                    <div class="service-item-text">
+                        <h3>Transmission & Drivetrain</h3>
+                        <p>Specialized repair and maintenance for your vehicle's transmission and drivetrain components, ensuring smooth power delivery.</p>
+                    </div>
+                </div>
+                <div class="service-item gs_reveal gs_reveal_fromRight">
+                    <img src="https://source.unsplash.com/150x150/?auto-electrical" alt="Electrical System Repair">
+                    <div class="service-item-text">
+                        <h3>Electrical System Expertise</h3>
+                        <p>Diagnosing and repairing complex electrical issues, from battery to alternator and intricate wiring systems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy section-padding" id="philosophy">
+        <div class="container">
+            <div class="philosophy-image gs_reveal gs_reveal_fromLeft">
+                <img src="https://source.unsplash.com/1000x800/?mechanic-smile,workshop" alt="Mechanic smiling in a clean workshop">
+            </div>
+            <div class="philosophy-content gs_reveal gs_reveal_fromRight">
+                <h2>Our Commitment: Integrity & Excellence</h2>
+                <p>At Dollar General Auto Repair, our philosophy is simple: provide honest, transparent, and high-quality automotive service. We believe in building lasting relationships with our clients through trust and exceptional workmanship.</p>
+                <p>Our ASE-certified technicians are continuously trained on the latest automotive technologies. We use state-of-the-art equipment and premium parts to ensure every repair is performed to the highest standards, giving you confidence on the road.</p>
+                <a href="#services" class="btn">View All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section-padding" id="contact">
+        <div class="container">
+            <h2 class="gs_reveal">Get In Touch With Our Team</h2>
+            <div class="contact-info gs_reveal gs_reveal_fromLeft">
+                <h3>Visit Us or Give Us a Call</h3>
+                <p>Whether you need to schedule an appointment or have a question about your vehicle, our friendly team is ready to assist you. Drive in or call us during business hours!</p>
+                <ul>
+                    <li><strong>Address:</strong> 12371 Main Street, Stockbridge, GA 30281</li>
+                    <li><strong>Phone:</strong> (770) 555-1234</li>
+                    <li><strong>Email:</strong> info@dollargeneralautorepair.com</li>
+                    <li><strong>Hours:</strong> Mon - Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 2:00 PM<br>Sun: Closed</li>
+                </ul>
+            </div>
+            <div class="contact-form gs_reveal gs_reveal_fromRight">
+                <h3>Send Us a Message</h3>
+                <form action="#" method="POST">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="phone">Phone (Optional)</label>
+                    <input type="text" id="phone" name="phone">
+
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" required></textarea>
+
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">Dollar General Auto Repair</div>
+            <ul class="footer-nav">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#philosophy">Our Philosophy</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+            </ul>
+            <p>&copy; 2023 Dollar General Auto Repair. All rights reserved.</p>
+            <p>12371 Main Street, Stockbridge, GA 30281</p>
+        </div>
+    </footer>
+
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Function to animate elements based on their class
+            function animateFrom(elem) {
+                let x = 0, y = 0;
+                let direction = 1; // Default from bottom
+
+                if (elem.classList.contains("gs_reveal_fromLeft")) {
+                    x = -100;
+                } else if (elem.classList.contains("gs_reveal_fromRight")) {
+                    x = 100;
+                } else { // Default vertical slide up
+                    y = 100;
+                }
+
+                gsap.fromTo(elem, {x: x, y: y, autoAlpha: 0}, {
+                    duration: 1.25,
+                    x: 0,
+                    y: 0,
+                    autoAlpha: 1,
+                    ease: "power3.out",
+                    overwrite: "auto"
+                });
+            }
+
+            function hide(elem) {
+                gsap.set(elem, {autoAlpha: 0});
+            }
+
+            // Apply animations to elements with .gs_reveal class
+            document.querySelectorAll(".gs_reveal").forEach(function(elem) {
+                hide(elem); // Hide all .gs_reveal elements initially
+
+                ScrollTrigger.create({
+                    trigger: elem,
+                    start: "top bottom-=100px", // Start animation when top of element enters 100px from bottom of viewport
+                    end: "bottom top+=100px", // End trigger zone 100px above top of viewport
+                    onEnter: () => animateFrom(elem),
+                    onEnterBack: () => animateFrom(elem), // Animate back if scrolling up
+                    onLeave: () => hide(elem), // Hide when scrolling past (optional, can be removed)
+                    onLeaveBack: () => hide(elem) // Hide when scrolling back past (optional, can be removed)
+                });
+            });
+
+            // Specific animation for Hero elements (runs once on page load)
+            gsap.from(".hero-text h1", {
+                opacity: 0,
+                y: 50,
+                duration: 1.5,
+                delay: 0.3,
+                ease: "power3.out"
+            });
+            gsap.from(".hero-text p", {
+                opacity: 0,
+                y: 50,
+                duration: 1.5,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+            gsap.from(".hero-text .btn", {
+                opacity: 0,
+                y: 50,
+                duration: 1.5,
+                delay: 0.7,
+                ease: "power3.out"
+            });
+            gsap.from(".hero-image", {
+                opacity: 0,
+                x: 100, // Slide in from right
+                duration: 1.5,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+
+            // Smooth scroll for nav links
+            document.querySelectorAll('.navbar-nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

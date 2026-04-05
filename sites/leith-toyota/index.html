@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leith Toyota - Premium Auto Service & Repair</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <style>
+        /* CSS Reset & Global Styles */
+        :root {
+            --bg-dark: #101010;
+            --bg-medium: #1A1A1A;
+            --bg-light: #2A2A2A;
+            --text-primary: #E0E0E0;
+            --text-secondary: #C0C0C0;
+            --accent-color: #26C6DA; /* Muted Cyan/Teal for premium feel */
+            --accent-hover: #00BCD4; /* Brighter Cyan/Teal on hover */
+            --border-color: #3A3A3A;
+            --gap-large: 7rem;
+            --gap-medium: 5rem;
+            --gap-small: 3rem;
+
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            --transition-smooth: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--bg-dark);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.8rem; }
+        h3 { font-size: 2rem; }
+        p { margin-bottom: 1rem; color: var(--text-secondary); }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: var(--gap-small);
+            font-size: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            border-radius: 0.5rem;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .primary-btn {
+            background-color: var(--accent-color);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(38, 198, 218, 0.4);
+        }
+
+        .primary-btn:hover {
+            background-color: var(--accent-hover);
+            box-shadow: 0 6px 20px rgba(0, 188, 212, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .secondary-btn {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 0.8rem 2.3rem;
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(16, 16, 16, 0.9); /* Slightly transparent for 'stealth' */
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(8px);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.05em;
+        }
+
+        .navbar nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .navbar nav a {
+            color: var(--text-secondary);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .navbar nav a:hover {
+            color: var(--text-primary);
+        }
+
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding-top: var(--gap-large);
+            padding-bottom: var(--gap-large);
+            min-height: 90vh; 
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--gap-medium);
+            flex-wrap: wrap; /* For responsiveness */
+        }
+
+        .hero-text-content {
+            flex: 1;
+            min-width: 450px; /* Base for split */
+            opacity: 0; /* Initial state for GSAP */
+        }
+
+        .hero-text-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+            background: linear-gradient(90deg, var(--text-primary) 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text-content p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-image-content {
+            flex: 1;
+            min-width: 400px; /* Base for split */
+            position: relative;
+            opacity: 0; /* Initial state for GSAP */
+        }
+
+        .hero-image-content::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100%;
+            height: 100%;
+            background-color: var(--accent-color);
+            opacity: 0.1;
+            border-radius: 0.8rem;
+            z-index: 0;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            border-radius: 0.8rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 1;
+            filter: brightness(0.85); /* Tone down for dark mode stealth */
+        }
+
+        /* Services Section */
+        .services-section {
+            padding-top: var(--gap-large);
+            padding-bottom: var(--gap-large);
+            background-color: var(--bg-medium);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Default to single column */
+            gap: var(--gap-medium);
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            padding: 2.5rem;
+            background-color: var(--bg-light);
+            border-radius: 0.8rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            opacity: 0; /* For GSAP animation */
+        }
+
+        .service-item img {
+            width: 250px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.6rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            filter: brightness(0.9);
+        }
+
+        .service-item h3 {
+            font-size: 2.2rem;
+            color: var(--text-primary);
+        }
+
+        .service-item p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Zig-zag layout for services */
+        .service-item.right-aligned {
+            flex-direction: row-reverse;
+        }
+        
+        /* Philosophy Section */
+        .philosophy-section {
+            padding-top: var(--gap-large);
+            padding-bottom: var(--gap-large);
+        }
+
+        .philosophy-content-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--gap-medium);
+            flex-wrap: wrap; /* For responsiveness */
+        }
+
+        .philosophy-image-content {
+            flex: 1;
+            min-width: 400px;
+            order: 2; /* Image on right by default */
+            opacity: 0; /* For GSAP */
+        }
+
+        .philosophy-image-content img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 0.8rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            filter: brightness(0.85);
+        }
+
+        .philosophy-text-content {
+            flex: 1;
+            min-width: 450px;
+            order: 1; /* Text on left by default */
+            opacity: 0; /* For GSAP */
+        }
+
+        .philosophy-text-content h2 {
+            font-size: 3.5rem;
+        }
+
+        .philosophy-text-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .philosophy-text-content ul {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .philosophy-text-content ul li {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+        }
+
+        .philosophy-text-content ul li .icon {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-right: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding-top: var(--gap-large);
+            padding-bottom: var(--gap-large);
+            background-color: var(--bg-medium);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: var(--gap-medium);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-info, .contact-form-wrapper {
+            flex: 1;
+            min-width: 400px;
+            background-color: var(--bg-light);
+            padding: 3rem;
+            border-radius: 0.8rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            opacity: 0; /* For GSAP */
+        }
+
+        .contact-info h3, .contact-form-wrapper h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .contact-info p {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-info a {
+            font-weight: 500;
+        }
+
+        .contact-info .btn {
+            margin-top: 1.5rem;
+        }
+
+        .appointment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .appointment-form input,
+        .appointment-form textarea {
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            background-color: var(--bg-medium);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            transition: var(--transition-smooth);
+        }
+
+        .appointment-form input::placeholder,
+        .appointment-form textarea::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .appointment-form input:focus,
+        .appointment-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(38, 198, 218, 0.2);
+        }
+
+        .appointment-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .appointment-form .btn {
+            align-self: flex-start; /* Button only takes necessary width */
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--bg-dark);
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            .hero-content-wrapper,
+            .philosophy-content-wrapper {
+                flex-direction: column;
+            }
+
+            .hero-text-content, .hero-image-content,
+            .philosophy-text-content, .philosophy-image-content {
+                min-width: unset;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero-image-content {
+                order: 2; /* Image below text on smaller screens */
+            }
+            .hero-text-content {
+                order: 1;
+            }
+
+            .hero-image, .philosophy-image-content img {
+                height: 450px;
+            }
+
+            .hero-text-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .service-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .service-item.right-aligned {
+                flex-direction: column; /* Reset order for small screens */
+            }
+
+            .philosophy-image-content {
+                order: 1; /* Image above text for philosophy section on small screens */
+            }
+            .philosophy-text-content {
+                order: 2;
+                text-align: center;
+            }
+            .philosophy-text-content ul {
+                padding-left: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .philosophy-text-content ul li {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.8rem; }
+            .section-title { font-size: 2.5rem; margin-bottom: var(--gap-small); }
+
+            .navbar nav ul {
+                gap: 1.5rem;
+            }
+
+            .hero-text-content h1 {
+                font-size: 3.2rem;
+            }
+            .hero-text-content p {
+                font-size: 1.1rem;
+            }
+
+            .hero-image, .philosophy-image-content img {
+                height: 350px;
+            }
+
+            .service-item {
+                padding: 2rem;
+                gap: 2rem;
+            }
+            .service-item img {
+                width: 100%;
+                max-width: 250px;
+                height: 180px;
+            }
+
+            .philosophy-text-content h2 {
+                font-size: 2.8rem;
+            }
+
+            .contact-info, .contact-form-wrapper {
+                min-width: unset;
+                width: 100%;
+                padding: 2rem;
+            }
+
+            .footer .container {
+                gap: 1rem;
+            }
+            .footer-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .navbar nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .section-title { font-size: 2rem; margin-bottom: var(--gap-small); }
+            
+            .hero-text-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-image, .philosophy-image-content img {
+                height: 280px;
+            }
+
+            .btn {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .philosophy-text-content h2 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Leith Toyota</a>
+            <nav>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#philosophy">Our Approach</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container hero-content-wrapper">
+                <div class="hero-text-content">
+                    <h1>Precision Care for Your Toyota. Unmatched Expertise.</h1>
+                    <p>At Leith Toyota, we combine decades of specialized experience with genuine parts to ensure your vehicle performs flawlessly. Trust the specialists who know your Toyota inside and out.</p>
+                    <a href="#contact" class="btn primary-btn">Schedule Service Now</a>
+                </div>
+                <div class="hero-image-content">
+                    <img src="https://source.unsplash.com/1600x900/?toyota,mechanic,car-repair" alt="Mechanic working on a Toyota engine" class="hero-image">
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <div class="container">
+                <h2 class="section-title">Comprehensive Service. Unwavering Quality.</h2>
+                <div class="service-grid">
+                    <div class="service-item left-aligned">
+                        <img src="https://source.unsplash.com/800x600/?car-diagnostic,auto-tech" alt="Car diagnostics screen">
+                        <div>
+                            <h3>Advanced Diagnostics</h3>
+                            <p>Leveraging state-of-the-art diagnostic tools to pinpoint issues with precision, ensuring efficient and effective repairs every time. We speak your Toyota's language.</p>
+                        </div>
+                    </div>
+                    <div class="service-item right-aligned">
+                        <img src="https://source.unsplash.com/800x600/?oil-change,car-maintenance" alt="Oil change process">
+                        <div>
+                            <h3>Routine Maintenance</h3>
+                            <p>From essential oil changes to tire rotations and filter replacements, we keep your Toyota running smoothly and extend its lifespan. Proactive care, lasting performance.</p>
+                        </div>
+                    </div>
+                    <div class="service-item left-aligned">
+                        <img src="https://source.unsplash.com/800x600/?brakes,car-safety" alt="Brake service on a car wheel">
+                        <div>
+                            <h3>Brake & Suspension</h3>
+                            <p>Expert inspection and repair of your braking system and suspension components for maximum safety and comfort on every drive. Drive with confidence.</p>
+                        </div>
+                    </div>
+                    <div class="service-item right-aligned">
+                        <img src="https://source.unsplash.com/800x600/?engine-repair,car-engine" alt="Mechanic working on an engine">
+                        <div>
+                            <h3>Engine & Transmission</h3>
+                            <p>Specialized repairs and rebuilds for your engine and transmission, restoring performance and reliability with genuine Toyota parts. Power and efficiency, restored.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy" class="philosophy-section">
+            <div class="container philosophy-content-wrapper">
+                <div class="philosophy-image-content">
+                    <img src="https://source.unsplash.com/1200x800/?mechanic-smiling,toyota-garage,clean-shop" alt="Friendly mechanic in a clean garage">
+                </div>
+                <div class="philosophy-text-content">
+                    <h2>Our Commitment: Transparency, Expertise, Trust.</h2>
+                    <p>At Leith Toyota, our philosophy is simple: provide unparalleled service built on transparency, deep technical expertise, and unwavering trust. We believe in educating our customers, offering clear explanations, and performing only necessary repairs using genuine Toyota parts.</p>
+                    <ul>
+                        <li><i class="icon">✓</i> Genuine Toyota Parts Guaranteed</li>
+                        <li><i class="icon">✓</i> Certified Toyota Technicians</li>
+                        <li><i class="icon">✓</i> Transparent Pricing & Estimates</li>
+                        <li><i class="icon">✓</i> Dedicated Customer Satisfaction</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2 class="section-title">Schedule Your Service.</h2>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Get In Touch</h3>
+                        <p><strong>Phone:</strong> <a href="tel:+19198762287">(919) 876-2287</a></p>
+                        <p><strong>Email:</strong> <a href="mailto:service@leithtoyota.com">service@leithtoyota.com</a></p>
+                        <p><strong>Address:</strong> 5900 Capital Blvd, Raleigh, NC 27616</p>
+                        <p><strong>Hours:</strong><br>Mon-Fri: 7:00 AM - 6:00 PM<br>Sat: 8:00 AM - 3:00 PM<br>Sun: Closed</p>
+                        <a href="https://www.google.com/maps/search/Leith+Toyota+5900+Capital+Blvd,+Raleigh,+NC+27616" target="_blank" class="btn secondary-btn">Get Directions</a>
+                    </div>
+                    <div class="contact-form-wrapper">
+                         <h3>Request an Appointment</h3>
+                         <form class="appointment-form">
+                            <input type="text" placeholder="Your Name" required aria-label="Your Name">
+                            <input type="email" placeholder="Your Email" required aria-label="Your Email">
+                            <input type="tel" placeholder="Your Phone Number (Optional)" aria-label="Your Phone Number">
+                            <textarea placeholder="Tell us about your service needs..." aria-label="Service Needs"></textarea>
+                            <button type="submit" class="btn primary-btn">Submit Request</button>
+                         </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="current-year"></span> Leith Toyota. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Register GSAP ScrollTrigger plugin
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Initial Hero Animations
+        gsap.from(".hero-text-content", {
+            opacity: 0,
+            x: -50,
+            duration: 1,
+            ease: "power3.out",
+            delay: 0.3
+        });
+        gsap.from(".hero-image-content", {
+            opacity: 0,
+            x: 50,
+            duration: 1,
+            ease: "power3.out",
+            delay: 0.5
+        });
+
+        // Section Title Animations
+        gsap.utils.toArray(".section-title").forEach(title => {
+            gsap.from(title, {
+                opacity: 0,
+                y: 50,
+                duration: 0.8,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: title,
+                    start: "top 85%", 
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Service Item Animations (staggered)
+        gsap.utils.toArray(".service-item").forEach((item, i) => {
+            gsap.from(item, {
+                opacity: 0,
+                y: 50,
+                duration: 0.7,
+                ease: "power2.out",
+                delay: i * 0.1, // Stagger effect
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 90%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+        });
+
+        // Philosophy Section Animations
+        gsap.from(".philosophy-image-content", {
+            opacity: 0,
+            x: 50,
+            duration: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".philosophy-section",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            }
+        });
+        gsap.from(".philosophy-text-content", {
+            opacity: 0,
+            x: -50,
+            duration: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".philosophy-section",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            }
+        });
+        
+        // Contact Section Animations
+        gsap.from(".contact-info", {
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".contact-section",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            }
+        });
+        gsap.from(".contact-form-wrapper", {
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            delay: 0.2, // Slightly delayed
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: ".contact-section",
+                start: "top 80%",
+                toggleActions: "play none none reverse"
+            }
+        });
+    </script>
+</body>
+</html>

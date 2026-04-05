@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Auto Care - Premium Car Repair in Brentwood, TN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --midnight: #0a0a0c;
+            --midnight-light: #1a1a1e;
+            --neon-green: #00ff7f; /* Vibrant green */
+            --neon-blue: #00bfff; /* Deep sky blue */
+            --off-white: #f0f0f0;
+            --text-color: var(--off-white);
+            --heading-color: var(--neon-green);
+            --accent-color: var(--neon-blue);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --section-spacing: 7rem;
+            --bezier-smooth: cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--text-color);
+            background-color: var(--midnight);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s var(--bezier-smooth);
+        }
+
+        a:hover {
+            color: var(--neon-green);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--heading-color);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            background-color: var(--neon-green);
+            color: var(--midnight);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s var(--bezier-smooth), transform 0.3s var(--bezier-smooth);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn:hover {
+            background-color: var(--neon-blue);
+            color: var(--off-white);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--neon-green);
+            color: var(--midnight);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 12, 0.9); /* Semi-transparent midnight */
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            max-width: 1400px; /* Slightly wider for nav */
+            margin: 0 auto;
+        }
+
+        .navbar-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            letter-spacing: -0.05em;
+        }
+
+        .navbar-logo span {
+            color: var(--off-white);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--off-white);
+            font-weight: 500;
+            font-size: 1.05rem;
+            position: relative;
+            padding-bottom: 0.3rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--neon-green);
+            transition: width 0.3s var(--bezier-smooth);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section - L4 Text Mask Hero + Asymmetric */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 8rem; /* Space for fixed navbar */
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://source.unsplash.com/1600x900/?mechanic,engine') no-repeat center center/cover;
+            filter: brightness(0.4) grayscale(0.2);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .hero-text {
+            flex: 0 0 60%; /* Asymmetric split */
+            color: var(--off-white);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem; /* Reduced margin between lines */
+            color: var(--neon-green); /* Primary headline color */
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+        }
+         /* For the actual text inside the mask */
+        .hero-text h1 .mask-text {
+            color: var(--off-white); /* Masked text color */
+        }
+
+        .hero-h1-wrap {
+            position: relative;
+            overflow: hidden;
+            display: block; /* Important for independent line animation */
+        }
+        .hero-h1-wrap .mask-text {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        .hero-text p {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-top: 1.5rem; /* Margin above paragraph */
+            margin-bottom: 2.5rem;
+            max-width: 80%;
+            line-height: 1.5;
+            opacity: 0; /* Hidden for GSAP reveal */
+            transform: translateY(20px); /* Initial position for GSAP reveal */
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            opacity: 0; /* Hidden for GSAP reveal */
+            transform: translateY(20px); /* Initial position for GSAP reveal */
+        }
+
+        /* Sections common styling */
+        .section {
+            padding: var(--section-spacing) 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            display: inline-block;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--neon-blue);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 1.5rem auto 0 auto;
+            color: var(--off-white);
+            opacity: 0.8;
+        }
+
+        /* Services Section - P4 Midnight & Neon + Zig-zag/Asymmetric Grid */
+        .services {
+            background-color: var(--midnight-light);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem 6rem; /* Vertical and horizontal gap */
+            max-width: 1000px; /* Constrain grid width */
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--midnight);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s var(--bezier-smooth), box-shadow 0.3s var(--bezier-smooth);
+            border: 1px solid var(--border-color);
+        }
+
+        .service-card:nth-child(odd) {
+            transform: translateX(-2rem); /* Zig-zag effect */
+        }
+
+        .service-card:nth-child(even) {
+            transform: translateX(2rem); /* Zig-zag effect */
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 20px var(--neon-blue);
+        }
+
+        .service-card h3 {
+            font-size: 2rem;
+            color: var(--neon-green);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .service-card h3 svg {
+            color: var(--neon-blue);
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+        }
+
+        .service-card p {
+            font-size: 1.1rem;
+            color: var(--off-white);
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .service-card .btn {
+            align-self: flex-start;
+            padding: 0.8rem 2rem;
+            font-size: 0.95rem;
+            background-color: var(--neon-blue);
+            color: var(--midnight);
+        }
+
+        .service-card .btn:hover {
+            background-color: var(--neon-green);
+            color: var(--midnight);
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            background-color: var(--midnight);
+        }
+
+        .philosophy-content {
+            display: flex;
+            gap: 6rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-direction: row; /* Default layout */
+        }
+
+        .philosophy-text {
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .philosophy-text h2 {
+            text-align: left;
+            font-size: 3.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .philosophy-text h2::after {
+            left: 0;
+            transform: translateX(0);
+        }
+
+        .philosophy-text p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--off-white);
+            opacity: 0.9;
+        }
+
+        .philosophy-image-wrap {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .philosophy-image {
+            width: 100%;
+            height: 450px;
+            background: url('https://source.unsplash.com/1600x900/?mechanic-working,garage') no-repeat center center/cover;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 2px solid var(--neon-green);
+            position: relative;
+            overflow: hidden;
+            transform: rotateZ(-3deg); /* Subtle tilt for asymmetry */
+            transition: transform 0.5s var(--bezier-smooth);
+        }
+
+        .philosophy-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 255, 127, 0.1), rgba(0, 191, 255, 0.1));
+            z-index: 1;
+        }
+
+        .philosophy-image:hover {
+            transform: rotateZ(0deg) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Reverse layout for visual interest */
+        .philosophy-content:nth-child(even) { /* Changed to even to match visual */
+            flex-direction: row-reverse;
+        }
+        .philosophy-content:nth-child(even) .philosophy-text {
+            padding-left: 2rem;
+            padding-right: 0;
+        }
+        .philosophy-content:nth-child(even) .philosophy-text h2 {
+            text-align: right;
+        }
+        .philosophy-content:nth-child(even) .philosophy-text h2::after {
+            left: unset;
+            right: 0;
+        }
+        .philosophy-content:nth-child(even) .philosophy-image-wrap {
+            justify-content: flex-start;
+        }
+        .philosophy-content:nth-child(even) .philosophy-image {
+            transform: rotateZ(3deg);
+        }
+        .philosophy-content:nth-child(even) .philosophy-image:hover {
+            transform: rotateZ(0deg) scale(1.02);
+        }
+
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--midnight-light);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 5rem;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            flex: 0 0 40%; /* Asymmetric split */
+            padding-top: 1.5rem;
+        }
+
+        .contact-info h3 {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-info p svg {
+            color: var(--neon-blue);
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .contact-info a {
+            color: var(--off-white);
+        }
+
+        .contact-form-wrap {
+            flex: 0 0 55%; /* Asymmetric split */
+            background-color: var(--midnight);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-form-wrap h3 {
+            font-size: 2rem;
+            color: var(--neon-blue);
+            margin-bottom: 2rem;
+        }
+
+        .contact-form .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.7rem;
+            font-size: 1rem;
+            color: var(--neon-green);
+            font-weight: 500;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            background-color: var(--midnight-light);
+            color: var(--off-white);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s var(--bezier-smooth), background-color 0.3s var(--bezier-smooth);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            background-color: rgba(0, 191, 255, 0.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-form .btn {
+            width: auto;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--midnight);
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--off-white);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-green);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            color: rgba(255, 255, 255, 0.7);
+            width: 24px;
+            height: 24px;
+            transition: color 0.3s var(--bezier-smooth);
+        }
+
+        .social-icon:hover {
+            color: var(--neon-green);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1024px) {
+            :root {
+                --section-spacing: 5rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-text p {
+                font-size: 1.2rem;
+                max-width: 90%;
+            }
+
+            .section-header h2 {
+                font-size: 2.8rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                max-width: 700px;
+            }
+            .service-card:nth-child(odd),
+            .service-card:nth-child(even) {
+                transform: translateX(0); /* Remove zig-zag on smaller screens */
+            }
+
+            .philosophy-content {
+                flex-direction: column;
+                gap: 3rem;
+            }
+            .philosophy-content:nth-child(even) { /* Reset order for smaller screens */
+                flex-direction: column; 
+            }
+            .philosophy-text, .philosophy-image-wrap {
+                padding: 0;
+            }
+            .philosophy-text h2, .philosophy-content:nth-child(even) .philosophy-text h2 {
+                text-align: center;
+            }
+            .philosophy-text h2::after, .philosophy-content:nth-child(even) .philosophy-text h2::after {
+                left: 50%;
+                right: unset;
+                transform: translateX(-50%);
+            }
+            .philosophy-image {
+                transform: rotateZ(0deg); /* Remove tilt */
+            }
+            .philosophy-image:hover {
+                transform: scale(1.02);
+            }
+
+            .contact-content {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .contact-info,
+            .contact-form-wrap {
+                flex: 0 0 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                gap: 1.5rem;
+            }
+            .hero {
+                padding-top: 10rem;
+            }
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                flex: 0 0 100%;
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+            .hero-text p {
+                font-size: 1.1rem;
+                max-width: 100%;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .btn {
+                width: 100%;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            .section-header p {
+                font-size: 1rem;
+            }
+
+            .service-card {
+                padding: 2rem;
+            }
+            .service-card h3 {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+            .service-card p {
+                font-size: 1rem;
+            }
+
+            .philosophy-image {
+                height: 300px;
+            }
+
+            .contact-form-wrap {
+                padding: 2rem;
+            }
+            .contact-form-wrap h3 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-logo {
+                font-size: 1.5rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            .hero-text p {
+                font-size: 0.95rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            .philosophy-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <!-- Font Awesome for Icons (using SVG inline for smaller bundle if preferred, or CDN for full library) -->
+    <!-- For simplicity and direct use in raw HTML, I'll inline common SVG icons here. If a full FA library is desired, uncomment the CDN link above. -->
+    <!-- Replaced Font Awesome CDN with inline SVGs for the requested icons to keep it a single file without external script dependencies impacting styling/load directly. -->
+    
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-logo">Enterprise<span>AutoCare</span></a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#philosophy">Our Philosophy</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content container">
+            <div class="hero-text">
+                <h1 class="hero-h1-wrap"><span class="mask-text">Premium Vehicle</span></h1>
+                <h1 class="hero-h1-wrap"><span class="mask-text">Service, Done</span></h1>
+                <h1 class="hero-h1-wrap"><span class="mask-text">Right.</span></h1>
+                <p>Expert auto repair and maintenance in Brentwood, TN. We keep your vehicle running flawlessly with precision and transparent care.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn">Schedule Service</a>
+                    <a href="#services" class="btn btn-outline">Explore Services</a>
+                </div>
+            </div>
+            <!-- Empty space for asymmetric layout or could be an image if desired -->
+            <div class="hero-image-placeholder"></div>
+        </div>
+    </header>
+
+    <section id="services" class="section services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Specialized Services</h2>
+                <p>From routine maintenance to complex diagnostics, our certified technicians use cutting-edge equipment to ensure your vehicle's peak performance and longevity.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal-card">
+                    <h3>
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="oil-can" class="svg-inline--fa fa-oil-can fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M144 288v96c0 17.67 14.33 32 32 32h96c17.67 0 32-14.33 32-32v-96H144zM320 288v96c0 17.67 14.33 32 32 32h96c17.67 0 32-14.33 32-32v-96H320zM224 0c-44.18 0-80 35.82-80 80v64h128V80c0-44.18-35.82-80-80-80zM512 160c-17.67 0-32 14.33-32 32v128h-64V192c0-17.67-14.33-32-32-32H352c-17.67 0-32 14.33-32 32v128h-64V192c0-17.67-14.33-32-32-32H192c-17.67 0-32 14.33-32 32v128H96V192c0-17.67-14.33-32-32-32H32c-17.67 0-32 14.33-32 32v224c0 17.67 14.33 32 32 32h448c17.67 0 32-14.33 32-32V192c0-17.67-14.33-32-32-32z"></path></svg>
+                        Engine Diagnostics & Repair
+                    </h3>
+                    <p>Advanced computer diagnostics to accurately pinpoint issues. From check engine lights to complex engine overhauls, we ensure your engine runs optimally.</p>
+                    <a href="#contact" class="btn">Learn More</a>
+                </div>
+                <div class="service-card reveal-card">
+                    <h3>
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="car-battery" class="svg-inline--fa fa-car-battery fa-w-20" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path fill="currentColor" d="M320 320c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-64h-128v64zM640 224v128c0 35.35-28.65 64-64 64H64c-35.35 0-64-28.65-64-64V224c0-35.35 28.65-64 64-64h512c35.35 0 64 28.65 64 64zm-128-64V96c0-17.67-14.33-32-32-32H416c-17.67 0-32 14.33-32 32v64h-32V96c0-17.67-14.33-32-32-32H256c-17.67 0-32 14.33-32 32v64h-32V96c0-17.67-14.33-32-32-32H128c-17.67 0-32 14.33-32 32v64H0c0-35.35 28.65-64 64-64h512c35.35 0 64 28.65 64 64v128h-32V224c0-35.35-28.65-64-64-64H64c-35.35 0-64 28.65-64 64v128h640zm-416-64c-17.67 0-32 14.33-32 32v64c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-64c0-17.67-14.33-32-32-32h-64z"></path></svg>
+                        Brake Service & Repair
+                    </h3>
+                    <p>Comprehensive brake inspections, pad replacement, rotor resurfacing, and fluid flushes. We prioritize your safety with meticulous brake care.</p>
+                    <a href="#contact" class="btn">Get a Quote</a>
+                </div>
+                <div class="service-card reveal-card">
+                    <h3>
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="car-alt" class="svg-inline--fa fa-car-alt fa-w-20" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path fill="currentColor" d="M624 352H576c-17.67 0-32 14.33-32 32v32c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-32c0-17.67-14.33-32-32-32zM576 64H64C28.65 64 0 92.65 0 128v256c0 35.35 28.65 64 64 64h240c-17.67 0-32-14.33-32-32v-32c0-17.67 14.33-32 32-32h128c17.67 0 32 14.33 32 32v32c0 17.67-14.33 32-32 32h80c35.35 0 64-28.65 64-64V128c0-35.35-28.65-64-64-64zM224 352c-17.67 0-32-14.33-32-32v-32c0-17.67 14.33-32 32-32h128c17.67 0 32 14.33 32 32v32c0 17.67-14.33 32-32 32H224zM320 224H64v-64c0-17.67 14.33-32 32-32h224c17.67 0 32 14.33 32 32v64z"></path></svg>
+                        Scheduled Maintenance
+                    </h3>
+                    <p>Oil changes, tire rotations, fluid checks, and filter replacements, all tailored to your vehicle's manufacturer recommendations to maintain warranty and performance.</p>
+                    <a href="#contact" class="btn">Book Service</a>
+                </div>
+                <div class="service-card reveal-card">
+                    <h3>
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="tire" class="svg-inline--fa fa-tire fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm0 464c-114.9 0-208-93.1-208-208S141.1 48 256 48s208 93.1 208 208-93.1 208-208 208zm-96-272h192c8.8 0 16-7.2 16-16s-7.2-16-16-16H160c-8.8 0-16 7.2-16 16s7.2 16 16 16zm-16 96h224c8.8 0 16-7.2 16-16s-7.2-16-16-16H144c-8.8 0-16 7.2-16 16s7.2 16 16 16zm16-192h192c8.8 0 16-7.2 16-16s-7.2-16-16-16H160c-8.8 0-16 7.2-16 16s7.2 16 16 16z"></path></svg>
+                        Tire Services & Alignment
+                    </h3>
+                    <p>New tire sales, installation, rotation, balancing, and precision wheel alignment to extend tire life and improve handling and fuel efficiency.</p>
+                    <a href="#contact" class="btn">View Options</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophy" class="section philosophy">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Guiding Philosophy</h2>
+                <p>At Enterprise AutoCare, we believe in a different kind of mechanic experience. One built on trust, transparency, and genuine care for our customers and their vehicles.</p>
+            </div>
+
+            <div class="philosophy-content reveal-section">
+                <div class="philosophy-text">
+                    <h2>Uncompromising Quality</h2>
+                    <p>We use only the highest-quality parts and fluids, combined with meticulous workmanship. Every repair meets stringent standards to ensure your safety and vehicle longevity.</p>
+                    <p>Our commitment to excellence means we never cut corners. Your vehicle deserves the best, and we deliver it consistently.</p>
+                </div>
+                <div class="philosophy-image-wrap">
+                    <div class="philosophy-image" style="background-image: url('https://source.unsplash.com/1600x900/?mechanic-hands,precision');"></div>
+                </div>
+            </div>
+
+            <div class="philosophy-content reveal-section" style="margin-top: var(--section-spacing);">
+                <div class="philosophy-text">
+                    <h2>Transparent & Honest Advice</h2>
+                    <p>You'll always receive clear, honest explanations of your vehicle's condition and recommended services. We provide detailed estimates with no hidden fees, empowering you to make informed decisions.</p>
+                    <p>We believe in building long-term relationships through open communication and integrity.</p>
+                </div>
+                <div class="philosophy-image-wrap">
+                    <div class="philosophy-image" style="background-image: url('https://source.unsplash.com/1600x900/?car-inspection,diagnostic');"></div>
+                </div>
+            </div>
+
+            <div class="philosophy-content reveal-section" style="margin-top: var(--section-spacing);">
+                <div class="philosophy-text">
+                    <h2>Expert Technicians, Modern Tools</h2>
+                    <p>Our team consists of highly trained, certified mechanics passionate about automotive care. We continually invest in the latest diagnostic tools and equipment to service even the most advanced vehicles.</p>
+                    <p>Rest assured, your car is in capable hands with expertise that evolves with automotive technology.</p>
+                </div>
+                <div class="philosophy-image-wrap">
+                    <div class="philosophy-image" style="background-image: url('https://source.unsplash.com/1600x900/?mechanic-tools,automotive');"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Connect With Our Team</h2>
+                <p>Ready for a premium automotive service experience? Reach out to us today. We're here to answer your questions and schedule your appointment.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info reveal-left">
+                    <h3>Get in Touch</h3>
+                    <p>
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="map-marker-alt" class="svg-inline--fa fa-map-marker-alt fa-w-12" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M172.268 501.67C26.002 291.85-6.257 252.1 1.096 160.716 8.704 56.417 101.432-16.7 200.088 5.672c98.711 22.372 173.18 116.113 167.756 226.791-5.617 114.475-104.249 203.249-165.576 270.201a32.001 32.001 0 0 1-52.008 0zM192 256c-35.346 0-64-28.654-64-64s28.654-64 64-64 64 28.654 64 64-28.654 64-64 64z"></path></svg>
+                        <strong>Location:</strong> 5607 Franklin Pike, Brentwood, TN 37027
+                    </p>
+                    <p>
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="phone" class="svg-inline--fa fa-phone fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M497.39 361.8l-112-48c-10.7-4.6-21.6-4.9-31.5-.7-9.9 4.2-17.7 11.9-23 21.6l-50.5 91.5c-43.1-23.7-86.8-57.8-124.7-95.6-37.9-37.9-71.9-81.5-95.6-124.7l91.5-50.5c9.7-5.3 17.4-13.1 21.6-23 4.2-9.9 3.9-20.8-.7-31.5l-48-112c-4.6-10.7-11.9-19.1-21.6-23-9.7-4.2-20.5-4.2-30.2 0L36.9 26.5C16.9 34.6 2.3 54.4 0 76.5 0 262.7 249.3 512 435.5 512c22.1-2.3 41.9-16.9 50-36.9l21.6-50.5c4.2-9.7 4.2-20.5 0-30.2-3.9-9.7-12.3-17.1-23-21.6z"></path></svg>
+                        <strong>Phone:</strong> <a href="tel:6155551234">(615) 555-1234</a>
+                    </p>
+                    <p>
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="envelope" class="svg-inline--fa fa-envelope fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M502.3 190.1c-15.3-7.7-32.9-4.8-45.7 6.4L256 313.3 55.4 191.2c-12.8-11.2-30.4-14.1-45.7-6.4C-2.5 190.1-2.5 210 10.1 223.1L239 373c9.4 8.7 22.7 8.7 32.1 0L501.9 223.1c12.6-13.1 12.6-33.1 0-45.7zM256 0c-26.7 0-48.5 21.8-48.5 48.5V132l-20.5 16C37.3 162 0 200.7 0 256v192c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V256c0-55.3-37.3-94-187.5-107.9L304.5 132V48.5C304.5 21.8 282.7 0 256 0z"></path></svg>
+                        <strong>Email:</strong> <a href="mailto:info@enterpriseautocare.com">info@enterpriseautocare.com</a>
+                    </p>
+                    <p>
+                        <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="clock" class="svg-inline--fa fa-clock fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm0 464c-118.7 0-216-96.1-216-216 0-118.7 96.1-216 216-216 118.7 0 216 96.1 216 216 0 118.7-96.1 216-216 216zm-12.9-296.4V256h73.4c6.6 0 12-5.4 12-12V220c0-6.6-5.4-12-12-12H236c-6.6 0-12 5.4-12 12z"></path></svg>
+                        <strong>Hours:</strong> Mon-Fri: 8AM - 6PM | Sat: 9AM - 2PM | Sun: Closed
+                    </p>
+                    <!-- Embedded Google Map Placeholder -->
+                    <div style="width: 100%; height: 250px; background-color: var(--midnight); border-radius: 8px; margin-top: 3rem; overflow: hidden; border: 1px solid var(--border-color);">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3224.2758880628286!2d-86.7770803847248!3d35.98634938012698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8864627d3c52a321%3A0x62e249929281a8b!2s5607%20Franklin%20Pike%2C%20Brentwood%2C%20TN%2037027!5e0!3m2!1sen!2sus!4v1678888888888!5m2!1sen!2sus"
+                            width="100%"
+                            height="100%"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+                <div class="contact-form-wrap reveal-right">
+                    <h3>Request an Appointment</h3>
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890">
+                        </div>
+                        <div class="form-group">
+                            <label for="car-info">Vehicle Make & Model (Year)</label>
+                            <input type="text" id="car-info" name="car-info" placeholder="2020 Honda Civic">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Requested Service</label>
+                            <textarea id="service" name="service" placeholder="Briefly describe the service you need..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">Enterprise<span>AutoCare</span></div>
+            <p>&copy; <span id="current-year"></span> Enterprise AutoCare. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#philosophy">Our Philosophy</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+            </ul>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="facebook-f" class="svg-inline--fa fa-facebook-f fa-w-10 social-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 227.42 0C168.18 0 132 34.38 132 99.54v60.13H48v92.66h84v224h100V288z"></path></svg>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="instagram" class="svg-inline--fa fa-instagram fa-w-14 social-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M224.1 128.9C199.4 128.9 176 152.3 176 177v158c0 24.7 23.4 48.1 48.1 48.1h32c24.7 0 48.1-23.4 48.1-48.1v-158c0-24.7-23.4-48.1-48.1-48.1h-32zm0 80c-8.8 0-16 7.2-16 16v80c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-80c0-8.8-7.2-16-16-16h-32zM384 0H64C28.7 0 0 28.7 0 64v384c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V64c0-35.3-28.7-64-64-64zm-149.2 44.8c12.3-4 25.2-6.2 38.3-6.2h32c25.4 0 49.3 10.3 66.8 28.3 17.5 18 28.3 42.9 28.3 69.3v32c0 25.4-10.3 49.3-28.3 66.8-18 17.5-42.9 28.3-69.3 28.3h-32c-25.4 0-49.3-10.3-66.8-28.3-18-17.5-28.3-42.9-28.3-69.3v-32c0-25.4 10.3-49.3 28.3-66.8 17.5-18 42.9-28.3 69.3-28.3z"></path></svg>
+                </a>
+                <a href="#" aria-label="Twitter">
+                    <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="twitter" class="svg-inline--fa fa-twitter fa-w-16 social-icon" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.624-17.213-161.166-47.538 8.406.974 16.794 1.288 25.343 1.288 49.06 0 94.552-16.572 130.446-44.832-46.13-.975-84.792-31.188-98.112-72.772 6.777.904 13.614 1.373 20.473 1.373 9.315 0 18.27-1.254 26.66-3.71C45.823 379.544 6.31 322.294 6.31 256.464c0-1.455.124-2.909.124-4.364 8.679 4.816 18.106 8.529 28.006 11.201-44.939-30.268-74.886-81.283-74.886-139.789 0-30.843 8.444-59.401 23.097-84.133 51.644 63.855 129.324 105.704 216.36 109.916-1.611-4.879-2.584-9.859-2.584-14.851 0-35.845 29.079-64.918 64.921-64.918 18.418 0 34.873 7.783 46.495 20.245 14.683-2.895 28.87-8.452 41.772-15.934-4.757 14.872-14.864 27.288-28.87 35.267 12.926-1.464 25.666-4.606 37.525-10.278-8.68 14.794-19.664 27.468-32.324 37.898z"></path></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Initialization
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Text Mask Animation
+        function animateHeroText() {
+            const heroTextLines = document.querySelectorAll('.hero-h1-wrap .mask-text');
+
+            gsap.to(heroTextLines, {
+                y: 0,
+                duration: 1.2,
+                ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                stagger: 0.15,
+                delay: 0.5
+            });
+
+            gsap.to('.hero-text p, .hero-buttons', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 1.5,
+                ease: "cubic-bezier(0.32, 0.72, 0, 1)"
+            });
+        }
+        animateHeroText(); // Run on page load
+
+        // Section Reveal Animations
+        function setupSectionAnimations() {
+            // Services Cards
+            gsap.utils.toArray('.service-card').forEach((card, i) => {
+                gsap.from(card, {
+                    opacity: 0,
+                    y: 80,
+                    x: (i % 2 === 0) ? -50 : 50, // Initial offset for zig-zag reveal
+                    duration: 1,
+                    ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                    scrollTrigger: {
+                        trigger: card,
+                        start: "top 85%",
+                        end: "bottom 20%",
+                        toggleActions: "play none none reverse",
+                        // markers: true,
+                    }
+                });
+            });
+
+            // Philosophy Sections
+            gsap.utils.toArray('.philosophy-content').forEach((section, i) => {
+                const text = section.querySelector('.philosophy-text');
+                const image = section.querySelector('.philosophy-image');
+
+                gsap.from(text, {
+                    opacity: 0,
+                    x: (i % 2 === 0) ? -100 : 100, // Text slides in from left/right
+                    duration: 1.2,
+                    ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 75%",
+                        end: "bottom 20%",
+                        toggleActions: "play none none reverse",
+                        // markers: true,
+                    }
+                });
+
+                gsap.from(image, {
+                    opacity: 0,
+                    scale: 0.8,
+                    rotationZ: (i % 2 === 0) ? 5 : -5, // Slight counter-rotate for reveal
+                    duration: 1.2,
+                    ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 75%",
+                        end: "bottom 20%",
+                        toggleActions: "play none none reverse",
+                        // markers: true,
+                    }
+                });
+            });
+
+            // Contact Section
+            const contactInfo = document.querySelector('.contact-info');
+            const contactForm = document.querySelector('.contact-form-wrap');
+
+            gsap.from(contactInfo, {
+                opacity: 0,
+                x: -100,
+                duration: 1,
+                ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                scrollTrigger: {
+                    trigger: contactInfo,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse",
+                    // markers: true,
+                }
+            });
+
+            gsap.from(contactForm, {
+                opacity: 0,
+                x: 100,
+                duration: 1,
+                ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                scrollTrigger: {
+                    trigger: contactForm,
+                    start: "top 80%",
+                    end: "bottom 20%",
+                    toggleActions: "play none none reverse",
+                    // markers: true,
+                }
+            });
+
+             // Section Header animation
+            gsap.utils.toArray('.section-header').forEach(header => {
+                gsap.from(header.children, {
+                    opacity: 0,
+                    y: 50,
+                    stagger: 0.2,
+                    duration: 0.8,
+                    ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                    scrollTrigger: {
+                        trigger: header,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse",
+                        // markers: true,
+                    }
+                });
+            });
+        }
+        setupSectionAnimations();
+
+        // Dynamic Footer Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
