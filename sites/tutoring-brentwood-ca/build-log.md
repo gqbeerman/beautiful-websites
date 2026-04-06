@@ -1,0 +1,9 @@
+# Build Log
+
+- Slug: `first-page-new-chapter-tutoring` | Name: First Page New Chapter Tutoring | Category: Tutoring service | Combo: L1 (Split Hero) + P1 (Dark Mode Stealth) + F1 (Inter/Outfit) | Vercel: https://first-page-new-chapter-tutoring-a46rwj3bn.vercel.app
+- Slug: `kumon-math-and-reading-center-of-brentwood-balfour-road` | Name: Kumon Math and Reading Center of Brentwood - Balfour Road | Category: Learning center | Combo: L2 (Asymmetric Grid) + P2 (Industrial Orange) + F2 (Playfair/Roboto) | Vercel: https://kumon-math-and-reading-center-of-brentwood-balfour-fkmng8k3g.vercel.app
+- Slug: `tutoring-with-chubbs` | Name: Tutoring With Chubbs | Category: Education center | Combo: L3 (Large Typography) + P3 (Clean Silver) + F3 (Syne/DM Sans) | Vercel: https://tutoring-with-chubbs-6b6pylnoi-gqbeerman-2213s-projects.vercel.app
+- Slug: `antioch-private-tutoring` | Name: Antioch Private Tutoring | Category: Tutoring service | Combo: L4 (Text Mask Hero) + P4 (Midnight & Neon) + F4 (Space Grotesk) | Vercel: https://antioch-private-tutoring-lg25ra74z-gqbeerman-2213s-projects.vercel.app
+- Slug: `mathnasium` | Name: Mathnasium | Category: Tutoring service | Combo: L5 (Editorial) + P5 (Matte Black & Gold) + F5 (Clash Display) | Vercel: https://mathnasium-7kns6kfup-gqbeerman-2213s-projects.vercel.app
+- Slug: `tutoring-club-of-brentwood` | Name: Tutoring Club of Brentwood | Category: Tutoring service | Combo: L1 (Split Hero) + P1 (Dark Mode Stealth) + F1 (Inter/Outfit) | Vercel: https://tutoring-club-of-brentwood-isk2qjbwv-gqbeerman-2213s-projects.vercel.app
+- Slug: `adele-click-education` | Name: Adele Click Education | Category: French language school | Combo: L2 (Asymmetric Grid) + P2 (Industrial Orange) + F2 (Playfair/Roboto) | Vercel: https://adele-click-education-qa6ho7z6d-gqbeerman-2213s-projects.vercel.app

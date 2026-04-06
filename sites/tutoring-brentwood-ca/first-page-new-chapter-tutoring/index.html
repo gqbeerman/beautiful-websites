@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Page New Chapter Tutoring - Empowering Students in Antioch, CA</title>
+    <meta name="description" content="Personalized tutoring services in Antioch, CA. First Page New Chapter Tutoring helps K-12 students achieve academic success in Math, English, Science, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --brand-primary: #146123; /* Dark Green */
+            --brand-secondary: #AB332A; /* Deep Red */
+            --brand-accent: #2C9E44; /* Brighter Green */
+            --brand-bg: #FFFFFF; /* White */
+            --brand-text-on-dark: #FFFFFF; /* White for text on dark backgrounds */
+            --brand-text-dark: #2c2c2c; /* Dark grey for text on light backgrounds */
+            --max-width: 1200px;
+            --section-spacing: 7rem;
+            --border-radius-lg: 12px;
+            --border-radius-sm: 6px;
+        }
+
+        /* Base Styles & Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--brand-text-dark);
+            background-color: var(--brand-bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            color: var(--brand-primary);
+            text-decoration: none;
+            transition: color 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        a:hover {
+            color: var(--brand-accent);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--brand-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 3.8rem; }
+        h2 { font-size: 3rem; color: var(--brand-primary);}
+        h3 { font-size: 2.2rem; }
+        h4 { font-size: 1.8rem; }
+        p { margin-bottom: 1rem; }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: var(--section-spacing) 0;
+            position: relative;
+            overflow: hidden; /* For GSAP animations */
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-primary);
+            color: var(--brand-text-on-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--brand-secondary);
+            color: var(--brand-text-on-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #D34C40; /* A slightly lighter secondary for hover */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--brand-primary);
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--brand-text-on-dark);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--brand-text-on-dark);
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background-color: var(--brand-accent);
+            transition: width 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: var(--brand-primary);
+            padding: calc(var(--section-spacing) * 1.2) 0;
+            color: var(--brand-text-on-dark);
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(20,97,35,0.9) 0%, rgba(44,158,68,0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .hero-text h1 {
+            color: var(--brand-text-on-dark);
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.35rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+            max-width: 600px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            object-fit: cover;
+            aspect-ratio: 16/10;
+        }
+
+        /* Services Section */
+        .services-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--brand-primary);
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: var(--section-spacing);
+            padding: 2rem;
+            background-color: var(--brand-bg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-item:nth-child(even) {
+            flex-direction: row-reverse;
+            background-color: #f9f9f9; /* Subtle alternate background */
+        }
+
+        .service-item-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .service-item-content h3 {
+            color: var(--brand-primary);
+            margin-bottom: 1rem;
+        }
+
+        .service-item-content ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1.5rem;
+        }
+
+        .service-item-content ul li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            color: var(--brand-text-dark);
+        }
+
+        .service-item-content ul li::before {
+            content: '✓';
+            color: var(--brand-accent);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        .service-item-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .service-item-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            aspect-ratio: 16/9;
+        }
+
+        /* Philosophy Section */
+        .philosophy-section {
+            background-color: var(--brand-primary);
+            color: var(--brand-text-on-dark);
+            text-align: center;
+            padding: var(--section-spacing) 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .philosophy-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(20,97,35,0.95), rgba(44,158,68,0.8));
+            z-index: 1;
+        }
+
+        .philosophy-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .philosophy-content h2 {
+            color: var(--brand-text-on-dark);
+            margin-bottom: 2.5rem;
+            font-size: 3.5rem;
+        }
+
+        .philosophy-content p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .rating-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 2rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: gold; /* Using gold for stars */
+            font-size: 1.8rem;
+        }
+
+        /* Call to Action Section */
+        .cta-section {
+            background-color: var(--brand-secondary);
+            color: var(--brand-text-on-dark);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=80'); /* Unsplash image */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(171, 51, 42, 0.85); /* Overlay with brand secondary */
+            z-index: 1;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            color: var(--brand-text-on-dark);
+            font-size: 3.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-content p {
+            font-size: 1.25rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: var(--section-spacing) 0;
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 4rem;
+            align-items: flex-start;
+        }
+
+        .contact-info {
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .contact-info h2 {
+            color: var(--brand-primary);
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 2rem;
+        }
+
+        .contact-info ul li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            font-size: 1.1rem;
+        }
+
+        .contact-info ul li strong {
+            min-width: 80px;
+            font-weight: 600;
+            color: var(--brand-primary);
+        }
+
+        .contact-map {
+            flex: 1;
+            min-height: 500px;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background-color: #f0f0f0; /* Placeholder background */
+        }
+
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--brand-primary);
+            color: var(--brand-text-on-dark);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--brand-text-on-dark);
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-accent);
+        }
+
+        .footer-details {
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.5rem; }
+            h3 { font-size: 1.8rem; }
+            .hero-text h1 { font-size: 3.5rem; }
+            .hero-text p { font-size: 1.2rem; }
+            .hero-content { flex-direction: column; text-align: center; gap: 3rem; }
+            .hero-image { padding-left: 0; justify-content: center; }
+            .hero-image img { max-width: 80%; }
+            .service-item, .service-item:nth-child(even) { flex-direction: column; text-align: center; }
+            .service-item-content { max-width: none; padding: 0; }
+            .service-item-content ul { padding-left: 0; text-align: left; }
+            .service-item-content ul li { padding-left: 2rem; }
+            .service-item-image { margin-top: 2rem; }
+            .contact-content { flex-direction: column; }
+            .contact-info { padding-right: 0; text-align: center; }
+            .contact-info ul { text-align: left; padding-left: 0; }
+            .contact-info ul li { margin-left: auto; margin-right: auto; max-width: 300px; }
+            .contact-map { min-height: 400px; margin-top: 3rem; }
+            .navbar .container { flex-direction: column; gap: 1rem; }
+            .nav-links { margin-top: 1rem; flex-wrap: wrap; justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .hero-text h1 { font-size: 3rem; }
+            .hero-text p { font-size: 1.1rem; }
+            .btn { padding: 0.8rem 2rem; font-size: 0.9rem; }
+            .section-padding { padding: calc(var(--section-spacing) * 0.7) 0; }
+            .navbar { padding: 1rem 0; }
+            .nav-links { gap: 1.5rem; }
+            .philosophy-content h2 { font-size: 2.8rem; }
+            .philosophy-content p { font-size: 1.1rem; }
+            .cta-content h2 { font-size: 2.5rem; }
+            .cta-content p { font-size: 1.1rem; }
+            .footer-links { flex-direction: column; gap: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 1rem; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text p { font-size: 1rem; }
+            .logo { font-size: 1.5rem; }
+            .nav-links { gap: 1rem; }
+            .service-item { padding: 1rem; }
+            .philosophy-content h2 { font-size: 2.2rem; }
+            .cta-content h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">First Page New Chapter Tutoring</a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#philosophy">Our Approach</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero-section">
+        <div class="container hero-content">
+            <div class="hero-text gs_reveal">
+                <h1>Unlock Your Child's Full Potential</h1>
+                <p>At First Page New Chapter Tutoring, we provide tailored academic support in Antioch, CA. Our dedicated tutors empower students from K-12 to build confidence, master core subjects, and achieve lasting success.</p>
+                <a href="#contact" class="btn btn-secondary">Schedule a Consultation Today</a>
+            </div>
+            <div class="hero-image gs_reveal_from_right">
+                <img src="https://static.wixstatic.com/media/11062b_802d595ede314c5484b107238f74dc32~mv2.jpeg/v1/fill/w_1280,h_800,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_802d595ede314c5484b107238f74dc32~mv2.jpeg" alt="Students engaged in a tutoring session at First Page New Chapter Tutoring">
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="services-section section-padding">
+        <div class="container">
+            <h2 class="text-center gs_reveal">Comprehensive Tutoring for Every Subject</h2>
+            
+            <div class="service-item gs_reveal">
+                <div class="service-item-content">
+                    <h3>Mathematics Mastery</h3>
+                    <p>From foundational arithmetic to advanced calculus, our tutors break down complex concepts into manageable steps. We focus on building problem-solving skills and critical thinking, ensuring a deep understanding for lasting success.</p>
+                    <ul>
+                        <li>Elementary Math & Pre-Algebra</li>
+                        <li>Algebra I & II, Geometry, Trigonometry</li>
+                        <li>Pre-Calculus & Calculus (AP/IB options)</li>
+                        <li>Standardized Test Prep (SAT/ACT Math)</li>
+                    </ul>
+                </div>
+                <div class="service-item-image">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600&q=80" alt="Student working on math problems with a tutor at First Page New Chapter Tutoring">
+                </div>
+            </div>
+
+            <div class="service-item gs_reveal">
+                <div class="service-item-content">
+                    <h3>English Language Arts Excellence</h3>
+                    <p>Developing strong literacy skills is crucial. Our English tutors provide support in reading comprehension, essay writing, grammar, and literature analysis, fostering clear communication and confident expression.</p>
+                    <ul>
+                        <li>Reading Comprehension & Fluency</li>
+                        <li>Essay Writing & Grammar</li>
+                        <li>Literature Analysis & Critical Thinking</li>
+                        <li>Vocabulary & Spelling</li>
+                    </ul>
+                </div>
+                <div class="service-item-image">
+                    <img src="https://static.wixstatic.com/media/11062b_74c09b766c3e4c92a342f8203bdeb47a~mv2.jpeg/v1/fill/w_1180,h_582,fp_0.36_0.40,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Computer%20Class.jpeg" alt="Student learning in a computer class setting at First Page New Chapter Tutoring">
+                </div>
+            </div>
+
+            <div class="service-item gs_reveal">
+                <div class="service-item-content">
+                    <h3>Science & STEM Support</h3>
+                    <p>Demystify the complexities of science. Our expert tutors offer guidance across various scientific disciplines, helping students grasp challenging concepts through engaging and practical approaches.</p>
+                    <ul>
+                        <li>Biology, Chemistry, Physics</li>
+                        <li>Environmental Science & Earth Science</li>
+                        <li>Introduction to Computer Science</li>
+                        <li>Science Fair Project Assistance</li>
+                    </ul>
+                </div>
+                <div class="service-item-image">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600&q=80" alt="Student writing notes during a science tutoring session at First Page New Chapter Tutoring">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="philosophy" class="philosophy-section section-padding">
+        <div class="container philosophy-content gs_reveal">
+            <h2>Our Growth-Oriented Approach</h2>
+            <p>At First Page New Chapter Tutoring, we believe that every student possesses the capacity for academic excellence. Our philosophy is rooted in fostering a supportive, encouraging, and highly personalized learning environment. We don't just teach subjects; we inspire a love for learning, develop effective study habits, and empower students to confidently tackle future academic challenges.</p>
+            <p>With 26 reviews averaging a 4.7/5 rating, our commitment to student success is clear. We are proud of the positive impact we've made in the Antioch community.</p>
+            <div class="rating-display">
+                <span class="stars">★★★★★</span> 4.7/5 Based on 26 reviews
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container cta-content gs_reveal">
+            <h2>Ready to Start a New Chapter in Academic Success?</h2>
+            <p>Don't let academic hurdles hold your child back. Partner with First Page New Chapter Tutoring for dedicated support that makes a real difference. We're here to guide them every step of the way.</p>
+            <a href="#contact" class="btn btn-primary">Connect With Us Today</a>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section section-padding">
+        <div class="container contact-content">
+            <div class="contact-info gs_reveal">
+                <h2>Get In Touch</h2>
+                <p>We're dedicated to making quality education accessible. Reach out to First Page New Chapter Tutoring to discuss your child's specific needs or to schedule an initial consultation.</p>
+                <ul>
+                    <li><strong>Location:</strong> 2511 Pearlite Way, Antioch, CA 94531</li>
+                    <li><strong>Phone:</strong> <a href="tel:+14044283582">(404) 428-3582</a></li>
+                    <li><strong>Email:</strong> <a href="mailto:info@firstpagenewchapter.net">info@firstpagenewchapter.net</a></li>
+                    <li><strong>Hours:</strong> By Appointment</li>
+                </ul>
+            </div>
+            <div class="contact-map gs_reveal_from_right">
+                <iframe
+                    src="https://maps.google.com/maps?q=2511+Pearlite+Way,+Antioch,+CA+94531&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" alt="Google Map of First Page New Chapter Tutoring in Antioch, CA">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="#" class="logo">First Page New Chapter Tutoring</a>
+            <ul class="footer-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#philosophy">Our Approach</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="footer-details">
+                <p>&copy; 2024 First Page New Chapter Tutoring. All rights reserved.</p>
+                <p>2511 Pearlite Way, Antioch, CA 94531 &bull; Phone: (404) 428-3582</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP ScrollTrigger Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        function setupAnimations() {
+            // Hero section animations
+            gsap.from(".hero-text", {
+                duration: 1.2,
+                x: -100,
+                opacity: 0,
+                ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                delay: 0.2
+            });
+            gsap.from(".hero-image", {
+                duration: 1.2,
+                x: 100,
+                opacity: 0,
+                ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                delay: 0.4
+            });
+
+            // Generic reveal animation for sections
+            const revealElements = document.querySelectorAll(".gs_reveal");
+            revealElements.forEach((el) => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        end: "bottom center",
+                        toggleActions: "play none none none"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1.2,
+                    ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                    stagger: 0.1
+                });
+            });
+
+            // Specific right-side reveal (e.g., hero image, contact map)
+            const revealRightElements = document.querySelectorAll(".gs_reveal_from_right");
+            revealRightElements.forEach((el) => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        end: "bottom center",
+                        toggleActions: "play none none none"
+                    },
+                    x: 100,
+                    opacity: 0,
+                    duration: 1.2,
+                    ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                });
+            });
+
+            // Service item specific animations
+            document.querySelectorAll('.service-item').forEach((item, i) => {
+                gsap.from(item, {
+                    scrollTrigger: {
+                        trigger: item,
+                        start: "top 80%",
+                        end: "bottom center",
+                        toggleActions: "play none none none"
+                    },
+                    y: 70,
+                    opacity: 0,
+                    duration: 1.3,
+                    ease: "cubic-bezier(0.32, 0.72, 0, 1)",
+                    delay: i * 0.1 // Stagger for each service item
+                });
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", setupAnimations);
+    </script>
+</body>
+</html>
